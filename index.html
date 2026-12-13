@@ -262,20 +262,20 @@
             margin-bottom: 3px;
         }
 
-        /* WRITE & WORD BLENDING SECTION */
+        /* WRITE & STORIES/SONGS SECTION */
         #write-section {
             display: none;
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
             padding-bottom: 40px;
         }
 
         .canvas-container {
             position: relative;
             width: 300px;
-            height: 230px;
+            height: 210px;
             background: var(--card-bg);
             border-radius: 22px;
             border: 3px solid var(--secondary);
@@ -289,7 +289,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 7.5rem;
+            font-size: 7rem;
             color: rgba(255, 255, 255, 0.15);
             pointer-events: none;
             font-weight: bold;
@@ -326,70 +326,112 @@
         .words-header {
             width: 100%;
             margin-top: 18px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             background: rgba(46, 196, 182, 0.15);
             color: var(--secondary);
-            padding: 8px 12px;
+            padding: 9px 12px;
             border-radius: 12px;
             text-align: center;
             font-size: 0.92rem;
             font-weight: bold;
         }
 
-        #word-list-container {
+        /* STORY & SONG CARDS */
+        #story-list-container {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
-        .word-card {
+        .story-card {
             background: var(--card-bg);
-            border-radius: 18px;
-            padding: 12px 14px;
-            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 15px;
+            border: 2px solid rgba(255, 159, 28, 0.25);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .story-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .play-full-story-btn {
+            background: var(--secondary);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .story-line {
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            transition: 0.25s;
+            gap: 8px;
         }
 
-        .word-card.completed {
-            border-color: #FACC15;
-            background: rgba(250, 204, 21, 0.12);
-            box-shadow: 0 0 15px rgba(250, 204, 21, 0.25);
+        .story-line:last-child {
+            margin-bottom: 0;
         }
 
-        .word-emoji-box {
-            font-size: 2.2rem;
-            cursor: pointer;
-            padding: 5px;
-            border-radius: 12px;
-            background: rgba(255,255,255,0.05);
-        }
-
-        .syllables-row {
+        .words-wrap {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 12px;
             flex: 1;
-            justify-content: center;
+            align-items: center;
         }
 
-        .syllables-row.rtl {
+        .words-wrap.rtl {
             flex-direction: row-reverse;
         }
 
+        .word-group {
+            display: inline-flex;
+            gap: 4px;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 4px 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .word-group.rtl {
+            flex-direction: row-reverse;
+        }
+
+        .word-group.word-done {
+            border-color: #FACC15;
+            background: rgba(250, 204, 21, 0.15);
+        }
+
         .syl-btn {
-            min-width: 46px;
-            height: 48px;
-            padding: 0 12px;
-            border-radius: 14px;
-            border: 2px solid #334155;
+            min-width: 36px;
+            height: 40px;
+            padding: 0 8px;
+            border-radius: 10px;
+            border: 1.5px solid #334155;
             background: #1E293B;
             color: #FFFFFF;
-            font-size: 1.45rem;
+            font-size: 1.25rem;
             font-weight: 800;
             cursor: pointer;
             transition: 0.15s;
@@ -398,34 +440,29 @@
 
         .syl-btn.arabic-font {
             font-family: 'Amiri', serif;
-            font-size: 1.7rem;
+            font-size: 1.5rem;
         }
 
         .syl-btn.tapped {
-            background: var(--secondary);
+            background: var(--primary);
             color: #000;
             border-color: #FFFFFF;
             transform: scale(1.06);
         }
 
-        .full-word-btn {
-            background: var(--primary);
-            color: #000;
-            border: none;
-            border-radius: 14px;
-            padding: 10px 12px;
-            font-size: 0.85rem;
-            font-weight: 800;
+        .line-speak-btn {
+            background: rgba(255, 159, 28, 0.2);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            font-size: 1.1rem;
             cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .full-word-btn:active {
-            transform: scale(0.94);
+            flex-shrink: 0;
         }
     </style>
 </head>
-    
 <body>
 
     <!-- BOTTOM LOADING BAR ONLY -->
@@ -466,19 +503,19 @@
     <!-- Read Mode Grid -->
     <div id="read-section"></div>
 
-    <!-- Write & Word Syllables Mode -->
+    <!-- Write & Stories/Songs Mode -->
     <div id="write-section">
         <div class="canvas-container">
             <div id="guide-letter">അ</div>
-            <canvas id="drawCanvas" width="300" height="230"></canvas>
+            <canvas id="drawCanvas" width="300" height="210"></canvas>
         </div>
         <div class="write-controls">
             <button class="ctrl-btn btn-speak" onclick="speakCurrentGuide()">🔊 അക്ഷരം കേൾക്കാം</button>
             <button class="ctrl-btn btn-clear" onclick="clearCanvas()">🗑️ മായ്ക്കുക</button>
         </div>
 
-        <div class="words-header">👇 ഓരോ അക്ഷരത്തിലും തൊട്ട് വാക്കുകൾ കൂട്ടി വായിക്കാം & എഴുതാം!</div>
-        <div id="word-list-container"></div>
+        <div class="words-header">🎶 പാട്ടുകളിലെയും കഥകളിലെയും ഓരോ അക്ഷരത്തിലും തൊട്ട് വായിക്കൂ!</div>
+        <div id="story-list-container"></div>
     </div>
 
     <script>
@@ -620,45 +657,165 @@
                 { char: 'ي', word: 'يد', emoji: '✋', speak: 'ياء، يد' }
             ]
         };
-            // Words broken into clickable letters/syllables for Write & Blend Tab
-        const wordData = {
+            // Short Songs & Stories with Letter-by-Letter Interactive Buttons
+        const storyData = {
             ml: [
-                { full: 'അമ്മ', emoji: '👩', parts: ['അ', 'മ്മ'] },
-                { full: 'ആന', emoji: '🐘', parts: ['ആ', 'ന'] },
-                { full: 'ഇല', emoji: '🍃', parts: ['ഇ', 'ല'] },
-                { full: 'എലി', emoji: '🐭', parts: ['എ', 'ലി'] },
-                { full: 'കുട', emoji: '☂️', parts: ['കു', 'ട'] },
-                { full: 'തത്ത', emoji: '🦜', parts: ['ത', 'ത്ത'] },
-                { full: 'പശു', emoji: '🐄', parts: ['പ', 'ശു'] },
-                { full: 'മഴ', emoji: '🌧️', parts: ['മ', 'ഴ'] },
-                { full: 'മയിൽ', emoji: '🦚', parts: ['മ', 'യി', 'ൽ'] },
-                { full: 'കപ്പൽ', emoji: '🚢', parts: ['ക', 'പ്പ', 'ൽ'] },
-                { full: 'പൂച്ച', emoji: '🐱', parts: ['പൂ', 'ച്ച'] },
-                { full: 'മീൻ', emoji: '🐟', parts: ['മീ', 'ൻ'] }
+                {
+                    title: '🎶 കുഞ്ഞു പാട്ട്: അണ്ണാറക്കണ്ണൻ',
+                    fullText: 'അണ്ണാറക്കണ്ണാ വാ, പൂവാലാ വാ, മാമ്പഴം തിന്നാൻ വാ',
+                    lines: [
+                        {
+                            text: 'അണ്ണാറക്കണ്ണാ വാ',
+                            words: [
+                                { full: 'അണ്ണാറക്കണ്ണാ', parts: ['അ', 'ണ്ണാ', 'റ', 'ക്ക', 'ണ്ണാ'] },
+                                { full: 'വാ', parts: ['വാ'] }
+                            ]
+                        },
+                        {
+                            text: 'പൂവാലാ വാ',
+                            words: [
+                                { full: 'പൂവാലാ', parts: ['പൂ', 'വാ', 'ലാ'] },
+                                { full: 'വാ', parts: ['വാ'] }
+                            ]
+                        },
+                        {
+                            text: 'മാമ്പഴം തിന്നാൻ വാ',
+                            words: [
+                                { full: 'മാമ്പഴം', parts: ['മാ', 'മ്പ', 'ഴം'] },
+                                { full: 'തിന്നാൻ', parts: ['തി', 'ന്നാ', 'ൻ'] },
+                                { full: 'വാ', parts: ['വാ'] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    title: '📖 കൊച്ചു കഥ: കാക്കയും വെള്ളവും',
+                    fullText: 'ഒരു കാക്കയ്ക്ക് ദാഹിച്ചു. കുടത്തിൽ വെള്ളം കണ്ടു. കല്ലുകൾ ഇട്ടു വെള്ളം കുടിച്ചു.',
+                    lines: [
+                        {
+                            text: 'ഒരു കാക്കയ്ക്ക് ദാഹിച്ചു',
+                            words: [
+                                { full: 'ഒരു', parts: ['ഒ', 'രു'] },
+                                { full: 'കാക്കയ്ക്ക്', parts: ['കാ', 'ക്ക', 'യ്ക്ക്'] },
+                                { full: 'ദാഹിച്ചു', parts: ['ദാ', 'ഹി', 'ച്ചു'] }
+                            ]
+                        },
+                        {
+                            text: 'കുടത്തിൽ വെള്ളം കണ്ടു',
+                            words: [
+                                { full: 'കുടത്തിൽ', parts: ['കു', 'ട', 'ത്തി', 'ൽ'] },
+                                { full: 'വെള്ളം', parts: ['വെ', 'ള്ളം'] },
+                                { full: 'കണ്ടു', parts: ['ക', 'ണ്ടു'] }
+                            ]
+                        },
+                        {
+                            text: 'കല്ലുകൾ ഇട്ടു വെള്ളം കുടിച്ചു',
+                            words: [
+                                { full: 'കല്ലുകൾ', parts: ['ക', 'ല്ലു', 'ക', 'ൾ'] },
+                                { full: 'ഇട്ടു', parts: ['ഇ', 'ട്ടു'] },
+                                { full: 'കുടിച്ചു', parts: ['കു', 'ടി', 'ച്ചു'] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    title: '🎶 മഴപ്പാട്ട്',
+                    fullText: 'മഴ വരുന്നു മഴ വരുന്നു, കുട എടുക്കാം കുട എടുക്കാം',
+                    lines: [
+                        {
+                            text: 'മഴ വരുന്നു മഴ വരുന്നു',
+                            words: [
+                                { full: 'മഴ', parts: ['മ', 'ഴ'] },
+                                { full: 'വരുന്നു', parts: ['വ', 'രു', 'ന്നു'] }
+                            ]
+                        },
+                        {
+                            text: 'കുട എടുക്കാം',
+                            words: [
+                                { full: 'കുട', parts: ['കു', 'ട'] },
+                                { full: 'എടുക്കാം', parts: ['എ', 'ടു', 'ക്കാം'] }
+                            ]
+                        }
+                    ]
+                }
             ],
             en: [
-                { full: 'CAT', emoji: '🐱', parts: ['C', 'A', 'T'] },
-                { full: 'DOG', emoji: '🐶', parts: ['D', 'O', 'G'] },
-                { full: 'SUN', emoji: '☀️', parts: ['S', 'U', 'N'] },
-                { full: 'BAT', emoji: '🦇', parts: ['B', 'A', 'T'] },
-                { full: 'PIG', emoji: '🐷', parts: ['P', 'I', 'G'] },
-                { full: 'BUS', emoji: '🚌', parts: ['B', 'U', 'S'] },
-                { full: 'FISH', emoji: '🐟', parts: ['F', 'I', 'S', 'H'] },
-                { full: 'BALL', emoji: '⚽', parts: ['B', 'A', 'L', 'L'] },
-                { full: 'TREE', emoji: '🌳', parts: ['T', 'R', 'E', 'E'] },
-                { full: 'STAR', emoji: '⭐', parts: ['S', 'T', 'A', 'R'] }
+                {
+                    title: '🎶 Rhyme: Twinkle Twinkle',
+                    fullText: 'Twinkle twinkle little star, how I wonder what you are.',
+                    lines: [
+                        {
+                            text: 'Twinkle little star',
+                            words: [
+                                { full: 'STAR', parts: ['S', 'T', 'A', 'R'] },
+                                { full: 'SKY', parts: ['S', 'K', 'Y'] }
+                            ]
+                        },
+                        {
+                            text: 'Up above the world so high',
+                            words: [
+                                { full: 'UP', parts: ['U', 'P'] },
+                                { full: 'HIGH', parts: ['H', 'I', 'G', 'H'] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    title: '📖 Short Story: The Happy Cat',
+                    fullText: 'A fat cat sat on a mat. The cat saw a rat. They became friends.',
+                    lines: [
+                        {
+                            text: 'A fat cat sat on a mat',
+                            words: [
+                                { full: 'FAT', parts: ['F', 'A', 'T'] },
+                                { full: 'CAT', parts: ['C', 'A', 'T'] },
+                                { full: 'MAT', parts: ['M', 'A', 'T'] }
+                            ]
+                        },
+                        {
+                            text: 'The cat saw a rat',
+                            words: [
+                                { full: 'SAW', parts: ['S', 'A', 'W'] },
+                                { full: 'RAT', parts: ['R', 'A', 'T'] }
+                            ]
+                        }
+                    ]
+                }
             ],
             ar: [
-                { full: 'أب', emoji: '👨', parts: ['أ', 'ب'] },
-                { full: 'أم', emoji: '👩', parts: ['أ', 'م'] },
-                { full: 'يد', emoji: '✋', parts: ['ي', 'د'] },
-                { full: 'بطة', emoji: '🦆', parts: ['ب', 'ط', 'ة'] },
-                { full: 'جمل', emoji: '🐫', parts: ['ج', 'م', 'ل'] },
-                { full: 'قمر', emoji: '🌙', parts: ['ق', 'م', 'ر'] },
-                { full: 'شمس', emoji: '☀️', parts: ['ش', 'م', 'س'] },
-                { full: 'سمك', emoji: '🐟', parts: ['س', 'م', 'ك'] },
-                { full: 'أسد', emoji: '🦁', parts: ['أ', 'س', 'د'] },
-                { full: 'كتاب', emoji: '📖', parts: ['ك', 'ت', 'ا', 'ب'] }
+                {
+                    title: '🎶 نشيد: طلع البدر',
+                    fullText: 'طلع البدر علينا، من ثنيات الوداع',
+                    lines: [
+                        {
+                            text: 'طلع البدر علينا',
+                            words: [
+                                { full: 'طَلَعَ', parts: ['طَ', 'لَ', 'عَ'] },
+                                { full: 'البَدْرُ', parts: ['ا', 'لْ', 'بَ', 'دْ', 'رُ'] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    title: '📖 قصة قصيرة: الأرنب والسلحفاة',
+                    fullText: 'جرى الأرنب السريع. فازت السلحفاة بالسباق.',
+                    lines: [
+                        {
+                            text: 'جرى الأرنب السريع',
+                            words: [
+                                { full: 'جَرَى', parts: ['جَ', 'رَ', 'ى'] },
+                                { full: 'أَرْنَب', parts: ['أَ', 'رْ', 'نَ', 'ب'] }
+                            ]
+                        },
+                        {
+                            text: 'قمر وشمس',
+                            words: [
+                                { full: 'قَمَر', parts: ['قَ', 'مَ', 'ر'] },
+                                { full: 'شَمْس', parts: ['شَ', 'مْ', 'س'] }
+                            ]
+                        }
+                    ]
+                }
             ]
         };
 
@@ -730,10 +887,10 @@
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderReadGrid();
-            renderWordCards();
+            renderStoryCards();
 
-            const firstWord = wordData[currentLang][0];
-            setGuideCharacter(firstWord.parts[0], false);
+            const firstChar = storyData[currentLang][0].lines[0].words[0].parts[0];
+            setGuideCharacter(firstChar, false);
         }
 
         function setMode(mode) {
@@ -744,7 +901,7 @@
             document.getElementById('write-section').style.display = mode === 'write' ? 'flex' : 'none';
             
             if (mode === 'write') {
-                renderWordCards();
+                renderStoryCards();
             }
         }
 
@@ -776,64 +933,76 @@
             });
         }
 
-        function renderWordCards() {
-            const container = document.getElementById('word-list-container');
+        function renderStoryCards() {
+            const container = document.getElementById('story-list-container');
             container.innerHTML = '';
-            const words = wordData[currentLang];
+            const stories = storyData[currentLang];
 
-            words.forEach((wordObj) => {
+            stories.forEach((story) => {
                 const card = document.createElement('div');
-                card.className = 'word-card';
+                card.className = 'story-card';
 
-                const emojiBtn = document.createElement('div');
-                emojiBtn.className = 'word-emoji-box';
-                emojiBtn.textContent = wordObj.emoji;
-                emojiBtn.onclick = () => {
-                    setGuideCharacter(wordObj.full, false);
-                    speakText(wordObj.full, currentLang);
-                };
+                // Story Header with Full Listen Button
+                const header = document.createElement('div');
+                header.className = 'story-header';
+                header.innerHTML = `<div class="story-title">${story.title}</div>`;
 
-                const sylRow = document.createElement('div');
-                sylRow.className = 'syllables-row' + (currentLang === 'ar' ? ' rtl' : '');
+                const fullStoryBtn = document.createElement('button');
+                fullStoryBtn.className = 'play-full-story-btn';
+                fullStoryBtn.textContent = '🔊 മുഴുവൻ കേൾക്കാം';
+                fullStoryBtn.onclick = () => speakText(story.fullText, currentLang);
+                header.appendChild(fullStoryBtn);
+                card.appendChild(header);
 
-                const tappedSet = new Set();
+                // Each line in the story/song
+                story.lines.forEach((line) => {
+                    const lineDiv = document.createElement('div');
+                    lineDiv.className = 'story-line';
 
-                wordObj.parts.forEach((part, idx) => {
-                    const btn = document.createElement('button');
-                    btn.className = 'syl-btn' + (currentLang === 'ar' ? ' arabic-font' : '');
-                    btn.textContent = part;
+                    const wordsWrap = document.createElement('div');
+                    wordsWrap.className = 'words-wrap' + (currentLang === 'ar' ? ' rtl' : '');
 
-                    btn.onclick = () => {
-                        btn.classList.add('tapped');
-                        tappedSet.add(idx);
+                    line.words.forEach((wordObj) => {
+                        const wordGroup = document.createElement('div');
+                        wordGroup.className = 'word-group' + (currentLang === 'ar' ? ' rtl' : '');
+                        const tappedSet = new Set();
 
-                        setGuideCharacter(part, true);
+                        wordObj.parts.forEach((part, idx) => {
+                            const btn = document.createElement('button');
+                            btn.className = 'syl-btn' + (currentLang === 'ar' ? ' arabic-font' : '');
+                            btn.textContent = part;
 
-                        if (tappedSet.size === wordObj.parts.length) {
-                            card.classList.add('completed');
-                            setTimeout(() => {
-                                playTapChime(820);
-                                setGuideCharacter(wordObj.full, false);
-                                speakText(wordObj.full, currentLang);
-                            }, 750);
-                        }
-                    };
+                            btn.onclick = () => {
+                                btn.classList.add('tapped');
+                                tappedSet.add(idx);
+                                setGuideCharacter(part, true);
 
-                    sylRow.appendChild(btn);
+                                if (tappedSet.size === wordObj.parts.length) {
+                                    wordGroup.classList.add('word-done');
+                                    setTimeout(() => {
+                                        playTapChime(820);
+                                        setGuideCharacter(wordObj.full, false);
+                                        speakText(wordObj.full, currentLang);
+                                    }, 700);
+                                }
+                            };
+
+                            wordGroup.appendChild(btn);
+                        });
+
+                        wordsWrap.appendChild(wordGroup);
+                    });
+
+                    const lineBtn = document.createElement('button');
+                    lineBtn.className = 'line-speak-btn';
+                    lineBtn.textContent = '🔊';
+                    lineBtn.onclick = () => speakText(line.text, currentLang);
+
+                    lineDiv.appendChild(wordsWrap);
+                    lineDiv.appendChild(lineBtn);
+                    card.appendChild(lineDiv);
                 });
 
-                const fullBtn = document.createElement('button');
-                fullBtn.className = 'full-word-btn';
-                fullBtn.innerHTML = `🔊 ${wordObj.full}`;
-                fullBtn.onclick = () => {
-                    card.classList.add('completed');
-                    setGuideCharacter(wordObj.full, false);
-                    speakText(wordObj.full, currentLang);
-                };
-
-                card.appendChild(emojiBtn);
-                card.appendChild(sylRow);
-                card.appendChild(fullBtn);
                 container.appendChild(card);
             });
         }
@@ -894,7 +1063,7 @@
             const guide = document.getElementById('guide-letter');
             guide.textContent = text;
             guide.className = currentLang === 'ar' ? 'arabic-font' : '';
-            guide.style.fontSize = text.length > 2 ? '4.8rem' : '7.5rem';
+            guide.style.fontSize = text.length > 2 ? '4.5rem' : '7rem';
             if (shouldSpeak) {
                 speakText(text, currentLang);
             }
@@ -906,7 +1075,7 @@
 
         // Initial Load
         renderReadGrid();
-        renderWordCards();
+        renderStoryCards();
     </script>
 </body>
 </html>
