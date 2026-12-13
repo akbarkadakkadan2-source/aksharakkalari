@@ -37,20 +37,20 @@
             overflow-x: hidden;
         }
 
-        /* BEAUTIFUL CUSTOM SPLASH / LOADING SCREEN */
+        /* BOTTOM-ONLY STAR LOADING OVERLAY */
         #splash-screen {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: linear-gradient(180deg, #1E6BB8 0%, #3CA1E6 45%, #89CFF0 75%, #B8E2F8 100%);
+            background: rgba(11, 13, 18, 0.35);
+            backdrop-filter: blur(2px);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 40px 20px 35px;
+            justify-content: flex-end;
+            padding: 30px 20px 48px;
             text-align: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-            overflow: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
         #splash-screen.hide {
@@ -59,132 +59,68 @@
             pointer-events: none;
         }
 
-        .rainbow-arc {
-            position: absolute;
-            top: 12%;
-            width: 140%;
-            height: 320px;
-            border-radius: 50%;
-            border: 14px solid rgba(255, 99, 132, 0.25);
-            box-shadow: 0 0 0 14px rgba(255, 206, 86, 0.25), 0 0 0 28px rgba(75, 192, 192, 0.25);
-            pointer-events: none;
-        }
-
-        .splash-top {
+        .splash-loader-box {
             position: relative;
-            z-index: 2;
-            margin-top: 10px;
-        }
-
-        .splash-title {
-            font-size: 2.6rem;
-            font-weight: 800;
-            color: #FFD166;
-            text-shadow: 0 4px 0 #B45309, 0 8px 20px rgba(0,0,0,0.35);
-            letter-spacing: 1px;
-        }
-
-        .splash-sub {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #FFF3B0;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            margin-top: 4px;
-        }
-
-        .splash-langs {
-            display: inline-block;
-            background: rgba(11, 13, 18, 0.28);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            color: #FFFFFF;
-            margin-top: 8px;
-            backdrop-filter: blur(4px);
-        }
-
-        .splash-center {
-            position: relative;
-            z-index: 2;
+            z-index: 5;
+            width: 82%;
+            max-width: 330px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
         }
 
-        .floating-letters {
-            display: flex;
-            gap: 18px;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .f-char {
-            font-size: 3.2rem;
-            font-weight: 800;
-            animation: floatBounce 2s infinite ease-in-out;
-            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
-        }
-        .f-ml { color: #FFB703; animation-delay: 0s; }
-        .f-en { color: #38BDF8; animation-delay: 0.3s; font-size: 3.5rem; }
-        .f-ar { color: #FB7185; animation-delay: 0.6s; font-family: 'Amiri', serif; font-size: 3.6rem; }
-
-        .magic-book {
-            font-size: 5rem;
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
-            animation: pulseBook 2.2s infinite ease-in-out;
-        }
-
-        @keyframes floatBounce {
-            0%, 100% { transform: translateY(0px) rotate(-4deg); }
-            50% { transform: translateY(-14px) rotate(4deg); }
-        }
-
-        @keyframes pulseBook {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-
-        .splash-bottom {
+        .star-bar-wrapper {
             position: relative;
-            z-index: 2;
             width: 100%;
-            max-width: 300px;
+            height: 22px;
+            background: #236B9E;
+            border: 3px solid #FDE68A;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(0, 0, 0, 0.4);
+            padding: 2px;
+            overflow: visible;
         }
 
-        .progress-track {
-            width: 100%;
-            height: 16px;
-            background: rgba(15, 23, 42, 0.45);
-            border-radius: 20px;
-            padding: 3px;
-            border: 2px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-
-        .progress-fill {
+        .star-bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #2EC4B6, #FFD166, #FF9F1C);
-            border-radius: 15px;
-            transition: width 0.2s linear;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 50%, #FACC15 100%);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+            transition: width 0.12s linear;
         }
 
-        .loading-label {
-            margin-top: 8px;
-            font-size: 0.9rem;
+        .moving-star {
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            z-index: 10;
+            transition: left 0.12s linear;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+            animation: starWobble 1.2s infinite ease-in-out;
+        }
+
+        @keyframes starWobble {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(6deg) scale(1.08); }
+        }
+
+        .loading-text {
+            margin-top: 12px;
+            font-size: 1rem;
             font-weight: 700;
-            color: #0F172A;
-            text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+            color: #FFFFFF;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
-        /* MAIN APP UI */
         header {
             text-align: center;
             margin-bottom: 12px;
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -207,13 +143,12 @@
             cursor: pointer;
         }
 
-        /* Language Tabs */
         .lang-tabs {
             display: flex;
             gap: 8px;
             margin-bottom: 12px;
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
         }
 
         .tab-btn {
@@ -236,7 +171,6 @@
             border-color: var(--primary);
         }
 
-        /* Mode Switch (Read / Write) */
         .mode-switch {
             display: flex;
             gap: 10px;
@@ -256,7 +190,7 @@
             background: transparent;
             color: #aaa;
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
         }
 
@@ -328,37 +262,26 @@
             margin-bottom: 3px;
         }
 
-        /* WRITE SECTION */
+        /* WRITE & WORD BLENDING SECTION */
         #write-section {
             display: none;
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 450px;
-        }
-
-        .letter-selector {
-            width: 320px;
-            margin-bottom: 10px;
-            padding: 10px;
-            border-radius: 12px;
-            background: var(--card-bg);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
-            font-size: 1rem;
-            font-family: inherit;
+            max-width: 500px;
+            padding-bottom: 40px;
         }
 
         .canvas-container {
             position: relative;
-            width: 320px;
-            height: 320px;
+            width: 300px;
+            height: 230px;
             background: var(--card-bg);
-            border-radius: 25px;
+            border-radius: 22px;
             border: 3px solid var(--secondary);
             overflow: hidden;
             touch-action: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
         }
 
         #guide-letter {
@@ -366,8 +289,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 10.5rem;
-            color: rgba(255, 255, 255, 0.14);
+            font-size: 7.5rem;
+            color: rgba(255, 255, 255, 0.15);
             pointer-events: none;
             font-weight: bold;
             white-space: nowrap;
@@ -382,59 +305,145 @@
         .write-controls {
             display: flex;
             gap: 10px;
-            margin-top: 15px;
-            width: 320px;
+            margin-top: 10px;
+            width: 300px;
         }
 
         .ctrl-btn {
             flex: 1;
-            padding: 12px 5px;
+            padding: 10px;
             border: none;
             border-radius: 14px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: bold;
             cursor: pointer;
             color: #fff;
         }
 
-        .btn-prev { background: #334155; }
         .btn-clear { background: var(--accent); }
         .btn-speak { background: var(--primary); color: #000; }
-        .btn-next { background: var(--secondary); color: #000; }
 
-        .hint-text {
-            margin-top: 12px;
-            font-size: 0.85rem;
-            color: #94a3b8;
+        .words-header {
+            width: 100%;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            background: rgba(46, 196, 182, 0.15);
+            color: var(--secondary);
+            padding: 8px 12px;
+            border-radius: 12px;
             text-align: center;
+            font-size: 0.92rem;
+            font-weight: bold;
+        }
+
+        #word-list-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 12px 14px;
+            border: 2px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: 0.25s;
+        }
+
+        .word-card.completed {
+            border-color: #FACC15;
+            background: rgba(250, 204, 21, 0.12);
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.25);
+        }
+
+        .word-emoji-box {
+            font-size: 2.2rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .syllables-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .syllables-row.rtl {
+            flex-direction: row-reverse;
+        }
+
+        .syl-btn {
+            min-width: 46px;
+            height: 48px;
+            padding: 0 12px;
+            border-radius: 14px;
+            border: 2px solid #334155;
+            background: #1E293B;
+            color: #FFFFFF;
+            font-size: 1.45rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+        }
+
+        .syl-btn.arabic-font {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+        }
+
+        .syl-btn.tapped {
+            background: var(--secondary);
+            color: #000;
+            border-color: #FFFFFF;
+            transform: scale(1.06);
+        }
+
+        .full-word-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .full-word-btn:active {
+            transform: scale(0.94);
         }
     </style>
 </head>
+    
 <body>
 
-    <!-- BEAUTIFUL SPLASH LOADING SCREEN -->
+    <!-- BOTTOM LOADING BAR ONLY -->
     <div id="splash-screen">
-        <div class="rainbow-arc"></div>
-        <div class="splash-top">
-            <div class="splash-title">അക്ഷരക്കളരി</div>
-            <div class="splash-sub">KIDS LEARNING</div>
-            <div class="splash-langs">മലയാളം • English • العربية</div>
-        </div>
-
-        <div class="splash-center">
-            <div class="floating-letters">
-                <span class="f-char f-ml">അ</span>
-                <span class="f-char f-en">A</span>
-                <span class="f-char f-ar">أ</span>
+        <div class="splash-loader-box">
+            <div class="star-bar-wrapper">
+                <div class="star-bar-fill" id="star-bar-fill"></div>
+                <svg class="moving-star" id="moving-star" viewBox="0 0 100 100">
+                    <path d="M50 5 L63 34 L95 38 L71 60 L77 92 L50 76 L23 92 L29 60 L5 38 L37 34 Z" 
+                          fill="#FACC15" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/>
+                    <circle cx="41" cy="48" r="3.5" fill="#451A03"/>
+                    <circle cx="59" cy="48" r="3.5" fill="#451A03"/>
+                    <path d="M43 57 Q50 64 57 57" stroke="#451A03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="35" cy="54" r="3" fill="#FB7185" opacity="0.7"/>
+                    <circle cx="65" cy="54" r="3" fill="#FB7185" opacity="0.7"/>
+                </svg>
             </div>
-            <div class="magic-book">📖✨✏️</div>
-        </div>
-
-        <div class="splash-bottom">
-            <div class="progress-track">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-            <div class="loading-label">തുടങ്ങുന്നു... / Loading...</div>
+            <div class="loading-text">തുടങ്ങുന്നു... / Loading...</div>
         </div>
     </div>
 
@@ -443,14 +452,12 @@
         <button class="sound-test-btn" onclick="unlockAndTestAudio()">🔊 ശബ്ദം ടെസ്റ്റ്</button>
     </header>
 
-    <!-- Language Selection -->
     <div class="lang-tabs">
         <button class="tab-btn active" onclick="setLanguage('ml', this)">മലയാളം</button>
         <button class="tab-btn" onclick="setLanguage('en', this)">English</button>
         <button class="tab-btn" onclick="setLanguage('ar', this)">العربية</button>
     </div>
 
-    <!-- Mode Selection -->
     <div class="mode-switch">
         <button class="mode-btn active" id="btn-mode-read" onclick="setMode('read')">📖 വായിക്കാം</button>
         <button class="mode-btn" id="btn-mode-write" onclick="setMode('write')">✍️ എഴുതാം</button>
@@ -459,40 +466,45 @@
     <!-- Read Mode Grid -->
     <div id="read-section"></div>
 
-    <!-- Write Mode Canvas -->
+    <!-- Write & Word Syllables Mode -->
     <div id="write-section">
-        <select id="letter-dropdown" class="letter-selector" onchange="jumpToLetter(this.value)"></select>
-        
         <div class="canvas-container">
             <div id="guide-letter">അ</div>
-            <canvas id="drawCanvas" width="320" height="320"></canvas>
+            <canvas id="drawCanvas" width="300" height="230"></canvas>
         </div>
         <div class="write-controls">
-            <button class="ctrl-btn btn-prev" onclick="changeWriteLetter(-1)">⬅️</button>
-            <button class="ctrl-btn btn-speak" onclick="speakCurrentWrite()">🔊 കേൾക്കാം</button>
+            <button class="ctrl-btn btn-speak" onclick="speakCurrentGuide()">🔊 അക്ഷരം കേൾക്കാം</button>
             <button class="ctrl-btn btn-clear" onclick="clearCanvas()">🗑️ മായ്ക്കുക</button>
-            <button class="ctrl-btn btn-next" onclick="changeWriteLetter(1)">➡️</button>
         </div>
-        <p class="hint-text">മുകളിൽ കാണുന്ന അക്ഷരത്തിന് മുകളിലൂടെ വിരൽ കൊണ്ട് എഴുതൂ!</p>
-                </div>
-                    <script>
-        // Splash Screen Progress Animation
+
+        <div class="words-header">👇 ഓരോ അക്ഷരത്തിലും തൊട്ട് വാക്കുകൾ കൂട്ടി വായിക്കാം & എഴുതാം!</div>
+        <div id="word-list-container"></div>
+    </div>
+
+    <script>
+        // Loading bar animation
         window.addEventListener('DOMContentLoaded', () => {
-            const fill = document.getElementById('progress-fill');
+            const fill = document.getElementById('star-bar-fill');
+            const star = document.getElementById('moving-star');
             const splash = document.getElementById('splash-screen');
             let progress = 0;
+
             const timer = setInterval(() => {
-                progress += 10;
+                progress += 5;
+                if (progress > 100) progress = 100;
                 fill.style.width = progress + '%';
+                star.style.left = progress + '%';
+
                 if (progress >= 100) {
                     clearInterval(timer);
                     setTimeout(() => {
                         splash.classList.add('hide');
-                    }, 300);
+                    }, 350);
                 }
-            }, 180);
+            }, 100);
         });
 
+        // Alphabet Data for Read Section
         const data = {
             ml: [
                 { type: 'header', title: 'സ്വരാക്ഷരങ്ങൾ (Vowels)' },
@@ -517,31 +529,26 @@
                 { char: 'ഗ', word: 'ഗജം', emoji: '🐘', speak: 'ഗ, ഗജം' },
                 { char: 'ഘ', word: 'ഘടികാരം', emoji: '⏰', speak: 'ഘ, ഘടികാരം' },
                 { char: 'ങ', word: 'മാങ്ങ', emoji: '🥭', speak: 'ങ, മാങ്ങ' },
-
                 { char: 'ച', word: 'ചന്ദ്രൻ', emoji: '🌙', speak: 'ച, ചന്ദ്രൻ' },
                 { char: 'ഛ', word: 'ഛായ', emoji: '🎨', speak: 'ഛ, ഛായ' },
                 { char: 'ജ', word: 'ജലം', emoji: '💧', speak: 'ജ, ജലം' },
                 { char: 'ഝ', word: 'ഝഷം', emoji: '🐟', speak: 'ഝ, ഝഷം' },
                 { char: 'ഞ', word: 'ഞണ്ട്', emoji: '🦀', speak: 'ഞ, ഞണ്ട്' },
-
                 { char: 'ട', word: 'കുട', emoji: '☂️', speak: 'ട, കുട' },
                 { char: 'ഠ', word: 'കഠിനം', emoji: '🪨', speak: 'ഠ, കഠിനം' },
                 { char: 'ഡ', word: 'ഡപ്പി', emoji: '🥫', speak: 'ഡ, ഡപ്പി' },
                 { char: 'ഢ', word: 'ഢക്ക', emoji: '🥁', speak: 'ഢ, ഢക്ക' },
                 { char: 'ണ', word: 'പണം', emoji: '💰', speak: 'ണ, പണം' },
-
                 { char: 'ത', word: 'തത്ത', emoji: '🦜', speak: 'ത, തത്ത' },
                 { char: 'ഥ', word: 'രഥം', emoji: '🛞', speak: 'ഥ, രഥം' },
                 { char: 'ദ', word: 'ദീപം', emoji: '🪔', speak: 'ദ, ദീപം' },
                 { char: 'ധ', word: 'ധനം', emoji: '💎', speak: 'ധ, ധനം' },
                 { char: 'ന', word: 'നക്ഷത്രം', emoji: '⭐', speak: 'ന, നക്ഷത്രം' },
-
                 { char: 'പ', word: 'പശു', emoji: '🐄', speak: 'പ, പശു' },
                 { char: 'ഫ', word: 'ഫലം', emoji: '🍎', speak: 'ഫ, ഫലം' },
                 { char: 'ബ', word: 'ബസ്സ്', emoji: '🚌', speak: 'ബ, ബസ്സ്' },
                 { char: 'ഭ', word: 'ഭരണി', emoji: '🏺', speak: 'ഭ, ഭരണി' },
                 { char: 'മ', word: 'മയിൽ', emoji: '🦚', speak: 'മ, മയിൽ' },
-
                 { char: 'യ', word: 'യന്ത്രം', emoji: '⚙️', speak: 'യ, യന്ത്രം' },
                 { char: 'ര', word: 'രാവിലെ', emoji: '🌅', speak: 'ര, രാവിലെ' },
                 { char: 'ല', word: 'ലഡു', emoji: '🟡', speak: 'ല, ലഡു' },
@@ -613,36 +620,75 @@
                 { char: 'ي', word: 'يد', emoji: '✋', speak: 'ياء، يد' }
             ]
         };
+            // Words broken into clickable letters/syllables for Write & Blend Tab
+        const wordData = {
+            ml: [
+                { full: 'അമ്മ', emoji: '👩', parts: ['അ', 'മ്മ'] },
+                { full: 'ആന', emoji: '🐘', parts: ['ആ', 'ന'] },
+                { full: 'ഇല', emoji: '🍃', parts: ['ഇ', 'ല'] },
+                { full: 'എലി', emoji: '🐭', parts: ['എ', 'ലി'] },
+                { full: 'കുട', emoji: '☂️', parts: ['കു', 'ട'] },
+                { full: 'തത്ത', emoji: '🦜', parts: ['ത', 'ത്ത'] },
+                { full: 'പശു', emoji: '🐄', parts: ['പ', 'ശു'] },
+                { full: 'മഴ', emoji: '🌧️', parts: ['മ', 'ഴ'] },
+                { full: 'മയിൽ', emoji: '🦚', parts: ['മ', 'യി', 'ൽ'] },
+                { full: 'കപ്പൽ', emoji: '🚢', parts: ['ക', 'പ്പ', 'ൽ'] },
+                { full: 'പൂച്ച', emoji: '🐱', parts: ['പൂ', 'ച്ച'] },
+                { full: 'മീൻ', emoji: '🐟', parts: ['മീ', 'ൻ'] }
+            ],
+            en: [
+                { full: 'CAT', emoji: '🐱', parts: ['C', 'A', 'T'] },
+                { full: 'DOG', emoji: '🐶', parts: ['D', 'O', 'G'] },
+                { full: 'SUN', emoji: '☀️', parts: ['S', 'U', 'N'] },
+                { full: 'BAT', emoji: '🦇', parts: ['B', 'A', 'T'] },
+                { full: 'PIG', emoji: '🐷', parts: ['P', 'I', 'G'] },
+                { full: 'BUS', emoji: '🚌', parts: ['B', 'U', 'S'] },
+                { full: 'FISH', emoji: '🐟', parts: ['F', 'I', 'S', 'H'] },
+                { full: 'BALL', emoji: '⚽', parts: ['B', 'A', 'L', 'L'] },
+                { full: 'TREE', emoji: '🌳', parts: ['T', 'R', 'E', 'E'] },
+                { full: 'STAR', emoji: '⭐', parts: ['S', 'T', 'A', 'R'] }
+            ],
+            ar: [
+                { full: 'أب', emoji: '👨', parts: ['أ', 'ب'] },
+                { full: 'أم', emoji: '👩', parts: ['أ', 'م'] },
+                { full: 'يد', emoji: '✋', parts: ['ي', 'د'] },
+                { full: 'بطة', emoji: '🦆', parts: ['ب', 'ط', 'ة'] },
+                { full: 'جمل', emoji: '🐫', parts: ['ج', 'م', 'ل'] },
+                { full: 'قمر', emoji: '🌙', parts: ['ق', 'م', 'ر'] },
+                { full: 'شمس', emoji: '☀️', parts: ['ش', 'م', 'س'] },
+                { full: 'سمك', emoji: '🐟', parts: ['س', 'م', 'ك'] },
+                { full: 'أسد', emoji: '🦁', parts: ['أ', 'س', 'د'] },
+                { full: 'كتاب', emoji: '📖', parts: ['ك', 'ت', 'ا', 'ب'] }
+            ]
+        };
 
         let currentLang = 'ml';
-        let currentWriteIndex = 0;
+        let currentGuideChar = 'അ';
         let currentAudio = null;
 
-        // Play soft click chime via Web Audio API so user always gets tactile sound feedback
-        function playTapChime() {
+        function playTapChime(freq = 560) {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 const ctx = new AudioCtx();
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(520, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.08);
-                gain.gain.setValueAtTime(0.15, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq + 240, ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.16, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + 0.1);
+                osc.stop(ctx.currentTime + 0.12);
             } catch (e) {}
         }
 
         function unlockAndTestAudio() {
-            playTapChime();
+            playTapChime(650);
             speakText('അക്ഷരക്കളരിയിലേക്ക് സ്വാഗതം', 'ml');
         }
 
-        // Triple-Fallback Audio Engine for WebView / APK
         function speakText(text, langCode, cardElement = null) {
             playTapChime();
 
@@ -666,10 +712,8 @@
             audio.src = url1;
 
             audio.play().catch(() => {
-                // Try second TTS endpoint
                 audio.src = url2;
                 audio.play().catch(() => {
-                    // Fallback to Android Native SpeechSynthesis
                     if ('speechSynthesis' in window) {
                         window.speechSynthesis.cancel();
                         const utterance = new SpeechSynthesisUtterance(text);
@@ -681,18 +725,15 @@
             });
         }
 
-        function getWritableItems() {
-            return data[currentLang].filter(item => !item.type);
-        }
-
         function setLanguage(lang, btn) {
             currentLang = lang;
-            currentWriteIndex = 0;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderReadGrid();
-            populateDropdown();
-            updateWriteBoard(false);
+            renderWordCards();
+
+            const firstWord = wordData[currentLang][0];
+            setGuideCharacter(firstWord.parts[0], false);
         }
 
         function setMode(mode) {
@@ -703,7 +744,7 @@
             document.getElementById('write-section').style.display = mode === 'write' ? 'flex' : 'none';
             
             if (mode === 'write') {
-                updateWriteBoard(true);
+                renderWordCards();
             }
         }
 
@@ -735,29 +776,75 @@
             });
         }
 
-        function populateDropdown() {
-            const dropdown = document.getElementById('letter-dropdown');
-            dropdown.innerHTML = '';
-            const writable = getWritableItems();
-            writable.forEach((item, index) => {
-                const opt = document.createElement('option');
-                opt.value = index;
-                opt.textContent = `${item.char}  -  ${item.word} ${item.emoji}`;
-                dropdown.appendChild(opt);
+        function renderWordCards() {
+            const container = document.getElementById('word-list-container');
+            container.innerHTML = '';
+            const words = wordData[currentLang];
+
+            words.forEach((wordObj) => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+
+                const emojiBtn = document.createElement('div');
+                emojiBtn.className = 'word-emoji-box';
+                emojiBtn.textContent = wordObj.emoji;
+                emojiBtn.onclick = () => {
+                    setGuideCharacter(wordObj.full, false);
+                    speakText(wordObj.full, currentLang);
+                };
+
+                const sylRow = document.createElement('div');
+                sylRow.className = 'syllables-row' + (currentLang === 'ar' ? ' rtl' : '');
+
+                const tappedSet = new Set();
+
+                wordObj.parts.forEach((part, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'syl-btn' + (currentLang === 'ar' ? ' arabic-font' : '');
+                    btn.textContent = part;
+
+                    btn.onclick = () => {
+                        btn.classList.add('tapped');
+                        tappedSet.add(idx);
+
+                        setGuideCharacter(part, true);
+
+                        if (tappedSet.size === wordObj.parts.length) {
+                            card.classList.add('completed');
+                            setTimeout(() => {
+                                playTapChime(820);
+                                setGuideCharacter(wordObj.full, false);
+                                speakText(wordObj.full, currentLang);
+                            }, 750);
+                        }
+                    };
+
+                    sylRow.appendChild(btn);
+                });
+
+                const fullBtn = document.createElement('button');
+                fullBtn.className = 'full-word-btn';
+                fullBtn.innerHTML = `🔊 ${wordObj.full}`;
+                fullBtn.onclick = () => {
+                    card.classList.add('completed');
+                    setGuideCharacter(wordObj.full, false);
+                    speakText(wordObj.full, currentLang);
+                };
+
+                card.appendChild(emojiBtn);
+                card.appendChild(sylRow);
+                card.appendChild(fullBtn);
+                container.appendChild(card);
             });
         }
 
-        function jumpToLetter(index) {
-            currentWriteIndex = parseInt(index);
-            updateWriteBoard(true);
-        }
-
+        // Canvas Drawing Logic
         const canvas = document.getElementById('drawCanvas');
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
 
         ctx.strokeStyle = '#FF9F1C';
-        ctx.lineWidth = 14;
+        ctx.lineWidth = 12;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
@@ -801,32 +888,25 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
-        function updateWriteBoard(shouldSpeak = true) {
+        function setGuideCharacter(text, shouldSpeak = true) {
             clearCanvas();
-            const items = getWritableItems();
-            const currentItem = items[currentWriteIndex];
+            currentGuideChar = text;
             const guide = document.getElementById('guide-letter');
-            guide.textContent = currentItem.char;
+            guide.textContent = text;
             guide.className = currentLang === 'ar' ? 'arabic-font' : '';
-            document.getElementById('letter-dropdown').value = currentWriteIndex;
+            guide.style.fontSize = text.length > 2 ? '4.8rem' : '7.5rem';
             if (shouldSpeak) {
-                speakText(currentItem.speak, currentLang);
+                speakText(text, currentLang);
             }
         }
 
-        function changeWriteLetter(dir) {
-            const items = getWritableItems();
-            currentWriteIndex = (currentWriteIndex + dir + items.length) % items.length;
-            updateWriteBoard(true);
+        function speakCurrentGuide() {
+            speakText(currentGuideChar, currentLang);
         }
 
-        function speakCurrentWrite() {
-            const currentItem = getWritableItems()[currentWriteIndex];
-            speakText(currentItem.speak, currentLang);
-        }
-
+        // Initial Load
         renderReadGrid();
-        populateDropdown();
+        renderWordCards();
     </script>
 </body>
 </html>
