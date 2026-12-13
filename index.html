@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>കുട്ടികളുടെ പഠനക്കളരി - Kids Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@600;800&family=Amiri:wght@700&family=Fredoka:wght@600&display=swap');
+
+        :root {
+            --bg-color: #0B0D12;
+            --card-bg: #161B26;
+            --primary: #FF9F1C;
+            --secondary: #2EC4B6;
+            --accent: #E71D36;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: 'Fredoka', 'Noto Sans Malayalam', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        /* Language Tabs */
+        .lang-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 5px;
+            border: none;
+            border-radius: 14px;
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid rgba(255,255,255,0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        /* Mode Switch (Read / Write) */
+        .mode-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 9px;
+            border: none;
+            border-radius: 20px;
+            background: transparent;
+            color: #aaa;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        /* READ SECTION */
+        #read-section {
+            width: 100%;
+            max-width: 520px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-bottom: 30px;
+        }
+
+        .section-divider {
+            grid-column: 1 / -1;
+            background: rgba(255, 159, 28, 0.15);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .letter-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 15px 6px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            transition: transform 0.12s, border-color 0.2s;
+        }
+
+        .letter-card:active, .letter-card.playing {
+            transform: scale(0.93);
+            border-color: var(--secondary);
+            background: #1e2636;
+        }
+
+        .letter-main {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            font-size: 2.6rem;
+        }
+
+        .word-sub {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 3px;
+        }
+
+        .emoji-icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* WRITE SECTION */
+        #write-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .letter-selector {
+            width: 320px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            border: 3px solid var(--secondary);
+            overflow: hidden;
+            touch-action: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        #guide-letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10.5rem;
+            color: rgba(255, 255, 255, 0.14);
+            pointer-events: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        canvas {
+            position: relative;
+            z-index: 2;
+            cursor: crosshair;
+        }
+
+        .write-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            width: 320px;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .btn-prev { background: #334155; }
+        .btn-clear { background: var(--accent); }
+        .btn-speak { background: var(--primary); color: #000; }
+        .btn-next { background: var(--secondary); color: #000; }
+
+        .hint-text {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌟 അക്ഷരക്കളരി 🌟</h1>
+    </header>
+
+    <!-- Language Selection -->
+    <div class="lang-tabs">
+        <button class="tab-btn active" onclick="setLanguage('ml', this)">മലയാളം</button>
+        <button class="tab-btn" onclick="setLanguage('en', this)">English</button>
+        <button class="tab-btn" onclick="setLanguage('ar', this)">العربية</button>
+    </div>
+
+    <!-- Mode Selection -->
+    <div class="mode-switch">
+        <button class="mode-btn active" id="btn-mode-read" onclick="setMode('read')">📖 വായിക്കാം</button>
+        <button class="mode-btn" id="btn-mode-write" onclick="setMode('write')">✍️ എഴുതാം</button>
+    </div>
+
+    <!-- Read Mode Grid -->
+    <div id="read-section"></div>
+
+    <!-- Write Mode Canvas -->
+    <div id="write-section">
+        <select id="letter-dropdown" class="letter-selector" onchange="jumpToLetter(this.value)"></select>
+        
+        <div class="canvas-container">
+            <div id="guide-letter">അ</div>
+            <canvas id="drawCanvas" width="320" height="320"></canvas>
+        </div>
+        <div class="write-controls">
+            <button class="ctrl-btn btn-prev" onclick="changeWriteLetter(-1)">⬅️</button>
+            <button class="ctrl-btn btn-speak" onclick="speakCurrentWrite()">🔊 കേൾക്കാം</button>
+            <button class="ctrl-btn btn-clear" onclick="clearCanvas()">🗑️ മായ്ക്കുക</button>
+            <button class="ctrl-btn btn-next" onclick="changeWriteLetter(1)">➡️</button>
+        </div>
+        <p class="hint-text">മുകളിൽ കാണുന്ന അക്ഷരത്തിന് മുകളിലൂടെ വിരൽ കൊണ്ട് എഴുതൂ!</p>
+    </div>
+
+    <audio id="tts-audio"></audio>
+    <script>
+        const data = {
+            ml: [
+                { type: 'header', title: 'സ്വരാക്ഷരങ്ങൾ (Vowels)' },
+                { char: 'അ', word: 'അമ്മ', emoji: '👩', speak: 'അ, അമ്മ' },
+                { char: 'ആ', word: 'ആന', emoji: '🐘', speak: 'ആ, ആന' },
+                { char: 'ഇ', word: 'ഇല', emoji: '🍃', speak: 'ഇ, ഇല' },
+                { char: 'ഈ', word: 'ഈച്ച', emoji: '🪰', speak: 'ഈ, ഈച്ച' },
+                { char: 'ഉ', word: 'ഉറുമ്പ്', emoji: '🐜', speak: 'ഉ, ഉറുമ്പ്' },
+                { char: 'ഊ', word: 'ഊഞ്ഞാൽ', emoji: '🪢', speak: 'ഊ, ഊഞ്ഞാൽ' },
+                { char: 'ഋ', word: 'ഋഷി', emoji: '🧘', speak: 'ഋ, ഋഷി' },
+                { char: 'എ', word: 'എലി', emoji: '🐭', speak: 'എ, എലി' },
+                { char: 'ഏ', word: 'ഏണി', emoji: '🪜', speak: 'ഏ, ഏണി' },
+                { char: 'ഐ', word: 'ഐസ്', emoji: '🧊', speak: 'ഐ, ഐസ്' },
+                { char: 'ഒ', word: 'ഒട്ടകം', emoji: '🐫', speak: 'ഒ, ഒട്ടകം' },
+                { char: 'ഓ', word: 'ഓണം', emoji: '🌼', speak: 'ഓ, ഓണം' },
+                { char: 'ഔ', word: 'ഔഷധം', emoji: '💊', speak: 'ഔ, ഔഷധം' },
+                { char: 'അം', word: 'അംബരം', emoji: '☁️', speak: 'അം, അംബരം' },
+
+                { type: 'header', title: 'വ്യഞ്ജനാക്ഷരങ്ങൾ (Consonants)' },
+                { char: 'ക', word: 'കപ്പൽ', emoji: '🚢', speak: 'ക, കപ്പൽ' },
+                { char: 'ഖ', word: 'ഖനി', emoji: '⛏️', speak: 'ഖ, ഖനി' },
+                { char: 'ഗ', word: 'ഗജം', emoji: '🐘', speak: 'ഗ, ഗജം' },
+                { char: 'ഘ', word: 'ഘടികാരം', emoji: '⏰', speak: 'ഘ, ഘടികാരം' },
+                { char: 'ങ', word: 'മാങ്ങ', emoji: '🥭', speak: 'ങ, മാങ്ങ' },
+
+                { char: 'ച', word: 'ചന്ദ്രൻ', emoji: '🌙', speak: 'ച, ചന്ദ്രൻ' },
+                { char: 'ഛ', word: 'ഛായ', emoji: '🎨', speak: 'ഛ, ഛായ' },
+                { char: 'ജ', word: 'ജലം', emoji: '💧', speak: 'ജ, ജലം' },
+                { char: 'ഝ', word: 'ഝഷം', emoji: '🐟', speak: 'ഝ, ഝഷം' },
+                { char: 'ഞ', word: 'ഞണ്ട്', emoji: '🦀', speak: 'ഞ, ഞണ്ട്' },
+
+                { char: 'ട', word: 'കുട', emoji: '☂️', speak: 'ട, കുട' },
+                { char: 'ഠ', word: 'കഠിനം', emoji: '🪨', speak: 'ഠ, കഠിനം' },
+                { char: 'ഡ', word: 'ഡപ്പി', emoji: '🥫', speak: 'ഡ, ഡപ്പി' },
+                { char: 'ഢ', word: 'ഢക്ക', emoji: '🥁', speak: 'ഢ, ഢക്ക' },
+                { char: 'ണ', word: 'പണം', emoji: '💰', speak: 'ണ, പണം' },
+
+                { char: 'ത', word: 'തത്ത', emoji: '🦜', speak: 'ത, തത്ത' },
+                { char: 'ഥ', word: 'രഥം', emoji: '🛞', speak: 'ഥ, രഥം' },
+                { char: 'ദ', word: 'ദീപം', emoji: '🪔', speak: 'ദ, ദീപം' },
+                { char: 'ധ', word: 'ധനം', emoji: '💎', speak: 'ധ, ധനം' },
+                { char: 'ന', word: 'നക്ഷത്രം', emoji: '⭐', speak: 'ന, നക്ഷത്രം' },
+
+                { char: 'പ', word: 'പശു', emoji: '🐄', speak: 'പ, പശു' },
+                { char: 'ഫ', word: 'ഫലം', emoji: '🍎', speak: 'ഫ, ഫലം' },
+                { char: 'ബ', word: 'ബസ്സ്', emoji: '🚌', speak: 'ബ, ബസ്സ്' },
+                { char: 'ഭ', word: 'ഭരണി', emoji: '🏺', speak: 'ഭ, ഭരണി' },
+                { char: 'മ', word: 'മയിൽ', emoji: '🦚', speak: 'മ, മയിൽ' },
+
+                { char: 'യ', word: 'യന്ത്രം', emoji: '⚙️', speak: 'യ, യന്ത്രം' },
+                { char: 'ര', word: 'രാവിലെ', emoji: '🌅', speak: 'ര, രാവിലെ' },
+                { char: 'ല', word: 'ലഡു', emoji: '🟡', speak: 'ല, ലഡു' },
+                { char: 'വ', word: 'വള്ളം', emoji: '🛶', speak: 'വ, വള്ളം' },
+                { char: 'ശ', word: 'ശംഖ്', emoji: '🐚', speak: 'ശ, ശംഖ്' },
+                { char: 'ഷ', word: 'വിഷം', emoji: '🐍', speak: 'ഷ, വിഷം' },
+                { char: 'സ', word: 'സൂര്യൻ', emoji: '☀️', speak: 'സ, സൂര്യൻ' },
+                { char: 'ഹ', word: 'ഹംസം', emoji: '🦢', speak: 'ഹ, ഹംസം' },
+                { char: 'ള', word: 'കിളി', emoji: '🐦', speak: 'ള, കിളി' },
+                { char: 'ഴ', word: 'മഴ', emoji: '🌧️', speak: 'ഴ, മഴ' },
+                { char: 'റ', word: 'പറവ', emoji: '🕊️', speak: 'റ, പറവ' }
+            ],
+            en: [
+                { char: 'A', word: 'Apple', emoji: '🍎', speak: 'A for Apple' },
+                { char: 'B', word: 'Ball', emoji: '⚽', speak: 'B for Ball' },
+                { char: 'C', word: 'Cat', emoji: '🐱', speak: 'C for Cat' },
+                { char: 'D', word: 'Dog', emoji: '🐶', speak: 'D for Dog' },
+                { char: 'E', word: 'Elephant', emoji: '🐘', speak: 'E for Elephant' },
+                { char: 'F', word: 'Fish', emoji: '🐟', speak: 'F for Fish' },
+                { char: 'G', word: 'Grapes', emoji: '🍇', speak: 'G for Grapes' },
+                { char: 'H', word: 'House', emoji: '🏠', speak: 'H for House' },
+                { char: 'I', word: 'Ice Cream', emoji: '🍦', speak: 'I for Ice Cream' },
+                { char: 'J', word: 'Jug', emoji: '🫗', speak: 'J for Jug' },
+                { char: 'K', word: 'Kite', emoji: '🪁', speak: 'K for Kite' },
+                { char: 'L', word: 'Lion', emoji: '🦁', speak: 'L for Lion' },
+                { char: 'M', word: 'Monkey', emoji: '🐒', speak: 'M for Monkey' },
+                { char: 'N', word: 'Nest', emoji: '🪺', speak: 'N for Nest' },
+                { char: 'O', word: 'Orange', emoji: '🍊', speak: 'O for Orange' },
+                { char: 'P', word: 'Parrot', emoji: '🦜', speak: 'P for Parrot' },
+                { char: 'Q', word: 'Queen', emoji: '👑', speak: 'Q for Queen' },
+                { char: 'R', word: 'Rabbit', emoji: '🐇', speak: 'R for Rabbit' },
+                { char: 'S', word: 'Sun', emoji: '☀️', speak: 'S for Sun' },
+                { char: 'T', word: 'Tiger', emoji: '🐯', speak: 'T for Tiger' },
+                { char: 'U', word: 'Umbrella', emoji: '☂️', speak: 'U for Umbrella' },
+                { char: 'V', word: 'Van', emoji: '🚐', speak: 'V for Van' },
+                { char: 'W', word: 'Watch', emoji: '⌚', speak: 'W for Watch' },
+                { char: 'X', word: 'Xylophone', emoji: '🎹', speak: 'X for Xylophone' },
+                { char: 'Y', word: 'Yak', emoji: '🐃', speak: 'Y for Yak' },
+                { char: 'Z', word: 'Zebra', emoji: '🦓', speak: 'Z for Zebra' }
+            ],
+            ar: [
+                { char: 'أ', word: 'أرنب', emoji: '🐇', speak: 'ألف، أرنب' },
+                { char: 'ب', word: 'بطة', emoji: '🦆', speak: 'باء، بطة' },
+                { char: 'ت', word: 'تفاحة', emoji: '🍎', speak: 'تاء، تفاحة' },
+                { char: 'ث', word: 'ثعلب', emoji: '🦊', speak: 'ثاء، ثعلب' },
+                { char: 'ج', word: 'جمل', emoji: '🐫', speak: 'جيم، جمل' },
+                { char: 'ح', word: 'حصان', emoji: '🐎', speak: 'حاء، حصان' },
+                { char: 'خ', word: 'خروف', emoji: '🐑', speak: 'خاء، خروف' },
+                { char: 'د', word: 'ديك', emoji: '🐓', speak: 'دال، ديك' },
+                { char: 'ذ', word: 'ذئب', emoji: '🐺', speak: 'ذال، ذئب' },
+                { char: 'ر', word: 'رمان', emoji: '🍎', speak: 'راء، رمان' },
+                { char: 'ز', word: 'زرافة', emoji: '🦒', speak: 'زاي، زرافة' },
+                { char: 'س', word: 'سمكة', emoji: '🐟', speak: 'سين، سمكة' },
+                { char: 'ش', word: 'شمس', emoji: '☀️', speak: 'شين، شمس' },
+                { char: 'ص', word: 'صقر', emoji: '🦅', speak: 'صاد، صقر' },
+                { char: 'ض', word: 'ضفدع', emoji: '🐸', speak: 'ضاد، ضفدع' },
+                { char: 'ط', word: 'طائرة', emoji: '✈️', speak: 'طاء، طائرة' },
+                { char: 'ظ', word: 'ظرف', emoji: '✉️', speak: 'ظاء، ظرف' },
+                { char: 'ع', word: 'عين', emoji: '👁️', speak: 'عين' },
+                { char: 'غ', word: 'غزال', emoji: '🦌', speak: 'غين، غزال' },
+                { char: 'ف', word: 'فيل', emoji: '🐘', speak: 'فاء، فيل' },
+                { char: 'ق', word: 'قمر', emoji: '🌙', speak: 'قاف، قمر' },
+                { char: 'ك', word: 'كتاب', emoji: '📖', speak: 'كاف، كتاب' },
+                { char: 'ل', word: 'ليمون', emoji: '🍋', speak: 'لام، ليمون' },
+                { char: 'م', word: 'موز', emoji: '🍌', speak: 'ميم، موز' },
+                { char: 'ن', word: 'نجمة', emoji: '⭐', speak: 'نون، نجمة' },
+                { char: 'هـ', word: 'هرم', emoji: '🔺', speak: 'هاء، هرم' },
+                { char: 'و', word: 'وردة', emoji: '🌹', speak: 'واو، وردة' },
+                { char: 'ي', word: 'يد', emoji: '✋', speak: 'ياء، يد' }
+            ]
+        };
+
+        let currentLang = 'ml';
+        let currentWriteIndex = 0;
+
+        function getWritableItems() {
+            return data[currentLang].filter(item => !item.type);
+        }
+
+        function setLanguage(lang, btn) {
+            currentLang = lang;
+            currentWriteIndex = 0;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderReadGrid();
+            populateDropdown();
+            updateWriteBoard(false);
+        }
+
+        function setMode(mode) {
+            document.getElementById('btn-mode-read').classList.toggle('active', mode === 'read');
+            document.getElementById('btn-mode-write').classList.toggle('active', mode === 'write');
+            
+            document.getElementById('read-section').style.display = mode === 'read' ? 'grid' : 'none';
+            document.getElementById('write-section').style.display = mode === 'write' ? 'flex' : 'none';
+            
+            if (mode === 'write') {
+                updateWriteBoard(true);
+            }
+        }
+
+        function speakText(text, langCode, cardElement = null) {
+            if (cardElement) {
+                document.querySelectorAll('.letter-card').forEach(c => c.classList.remove('playing'));
+                cardElement.classList.add('playing');
+                setTimeout(() => cardElement.classList.remove('playing'), 1000);
+            }
+
+            const audioEl = document.getElementById('tts-audio');
+            const encodedText = encodeURIComponent(text);
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodedText}&tl=${langCode}&client=tw-ob`;
+
+            audioEl.src = url;
+            audioEl.play().catch(() => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = langCode === 'ml' ? 'ml-IN' : (langCode === 'ar' ? 'ar-SA' : 'en-US');
+                    utterance.rate = 0.85;
+                    window.speechSynthesis.speak(utterance);
+                }
+            });
+        }
+
+        function renderReadGrid() {
+            const container = document.getElementById('read-section');
+            container.innerHTML = '';
+            const items = data[currentLang];
+
+            items.forEach(item => {
+                if (item.type === 'header') {
+                    const headerDiv = document.createElement('div');
+                    headerDiv.className = 'section-divider';
+                    headerDiv.textContent = item.title;
+                    container.appendChild(headerDiv);
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                const fontClass = currentLang === 'ar' ? 'arabic-font' : '';
+                
+                card.innerHTML = `
+                    <span class="emoji-icon">${item.emoji}</span>
+                    <div class="letter-main ${fontClass}">${item.char}</div>
+                    <div class="word-sub">${item.word}</div>
+                `;
+                card.onclick = () => speakText(item.speak, currentLang, card);
+                container.appendChild(card);
+            });
+        }
+
+        function populateDropdown() {
+            const dropdown = document.getElementById('letter-dropdown');
+            dropdown.innerHTML = '';
+            const writable = getWritableItems();
+            writable.forEach((item, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `${item.char}  -  ${item.word} ${item.emoji}`;
+                dropdown.appendChild(opt);
+            });
+        }
+
+        function jumpToLetter(index) {
+            currentWriteIndex = parseInt(index);
+            updateWriteBoard(true);
+        }
+
+        const canvas = document.getElementById('drawCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        ctx.strokeStyle = '#FF9F1C';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function endDraw() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', endDraw);
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function updateWriteBoard(shouldSpeak = true) {
+            clearCanvas();
+            const items = getWritableItems();
+            const currentItem = items[currentWriteIndex];
+            const guide = document.getElementById('guide-letter');
+            guide.textContent = currentItem.char;
+            guide.className = currentLang === 'ar' ? 'arabic-font' : '';
+            document.getElementById('letter-dropdown').value = currentWriteIndex;
+            if (shouldSpeak) {
+                speakText(currentItem.speak, currentLang);
+            }
+        }
+
+        function changeWriteLetter(dir) {
+            const items = getWritableItems();
+            currentWriteIndex = (currentWriteIndex + dir + items.length) % items.length;
+            updateWriteBoard(true);
+        }
+
+        function speakCurrentWrite() {
+            const currentItem = getWritableItems()[currentWriteIndex];
+            speakText(currentItem.speak, currentLang);
+        }
+
+        renderReadGrid();
+        populateDropdown();
+    </script>
+</body>
+</html>
