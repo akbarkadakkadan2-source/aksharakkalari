@@ -1,10 +1,10 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="referrer" content="no-referrer">
-    <title>അക്ഷരക്കോട്ട - 20 Stages Kids Game</title>
+    <title>അക്ഷരക്കളരി - വായന, കേട്ടെഴുത്ത് & പരീക്ഷ</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@600;800&family=Fredoka:wght@600;700&display=swap');
 
@@ -38,7 +38,6 @@
             overflow-x: hidden;
         }
 
-        /* BOTTOM-ONLY STAR LOADING OVERLAY */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -114,7 +113,7 @@
 
         header {
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -126,330 +125,322 @@
             color: var(--primary);
         }
 
-        .star-counter {
-            background: rgba(250, 204, 21, 0.15);
-            border: 1.5px solid var(--gold);
-            color: var(--gold);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 0.95rem;
-        }
-
-        .lang-tabs {
+        .lang-switch {
             display: flex;
-            gap: 10px;
-            width: 100%;
-            max-width: 500px;
-            margin-bottom: 15px;
+            gap: 6px;
         }
 
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 14px;
+        .lang-btn {
             background: var(--card-bg);
             color: #cbd5e1;
-            font-size: 0.95rem;
+            border: 1.5px solid #334155;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
             font-weight: 800;
-            border: 2px solid rgba(255,255,255,0.08);
             cursor: pointer;
         }
 
-        .tab-btn.active {
+        .lang-btn.active {
             background: var(--primary);
             color: #000;
             border-color: var(--primary);
         }
 
-        #map-view {
+        .lesson-bar {
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .lesson-chip {
+            background: var(--card-bg);
+            color: #fff;
+            border: 2px solid #334155;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .lesson-chip.active {
+            border-color: var(--secondary);
+            background: rgba(46, 196, 182, 0.18);
+            color: var(--secondary);
+        }
+
+        .window-tabs {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .win-btn {
+            flex: 1;
+            padding: 10px 4px;
+            border: none;
+            border-radius: 14px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .win-btn.active {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        .window-panel {
+            width: 100%;
+            max-width: 520px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
             padding-bottom: 40px;
         }
 
-        .world-section {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 14px;
-            margin-bottom: 16px;
-            border: 2px solid rgba(255,255,255,0.06);
-        }
-
-        .world-title {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--secondary);
-            margin-bottom: 12px;
-        }
-
-        .stages-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-        }
-
-        .stage-btn {
-            aspect-ratio: 1 / 1.1;
-            border-radius: 15px;
-            border: 2px solid #334155;
-            background: #1E293B;
-            color: #fff;
+        .window-panel.active {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.15s;
-            position: relative;
         }
 
-        .stage-btn.unlocked {
-            background: linear-gradient(145deg, #1E293B, #0F172A);
-            border-color: var(--primary);
-            box-shadow: 0 4px 10px rgba(255, 159, 28, 0.25);
-        }
-
-        .stage-btn.completed {
-            background: linear-gradient(145deg, #134E4A, #0F172A);
-            border-color: var(--secondary);
-        }
-
-        .stage-btn.locked {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .stage-btn:active:not(.locked) {
-            transform: scale(0.92);
-        }
-
-        .stage-num {
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        .stage-stars {
-            font-size: 0.65rem;
-            margin-top: 2px;
-            letter-spacing: -1px;
-        }
-
-        .boss-tag {
-            position: absolute;
-            top: -6px;
-            right: -4px;
-            font-size: 0.8rem;
-        }
-
-        #game-view {
-            display: none;
+        .story-box {
             width: 100%;
-            max-width: 500px;
-            flex-direction: column;
-            align-items: center;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 18px;
+            border: 2px solid rgba(255, 159, 28, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
         }
 
-        .game-top-bar {
-            width: 100%;
+        .story-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
-            background: var(--card-bg);
-            padding: 10px 14px;
-            border-radius: 16px;
-        }
-
-        .back-btn {
-            background: #334155;
-            color: #fff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .stage-badge {
-            font-weight: 800;
-            color: var(--gold);
-        }
-
-        .hearts-box {
-            font-size: 1.1rem;
-        }
-
-        .question-card {
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 22px 16px;
-            border: 2px solid var(--secondary);
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            margin-bottom: 18px;
-        }
-
-        .q-type-label {
-            display: inline-block;
-            background: rgba(46, 196, 182, 0.15);
-            color: var(--secondary);
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: bold;
             margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
-        .q-main-text {
-            font-size: 1.55rem;
+        .story-heading {
+            font-size: 1.15rem;
             font-weight: 800;
-            line-height: 1.45;
-            color: #FFFFFF;
-            margin-bottom: 14px;
-        }
-
-        .speak-q-btn {
-            background: rgba(255, 159, 28, 0.2);
-            border: 1.5px solid var(--primary);
             color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 14px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            cursor: pointer;
         }
 
-        .options-list {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option-btn {
-            width: 100%;
-            padding: 15px;
-            border-radius: 18px;
-            border: 2px solid #334155;
-            background: var(--card-bg);
-            color: #FFFFFF;
-            font-size: 1.25rem;
+        .read-all-btn {
+            background: rgba(255, 159, 28, 0.2);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
             font-weight: 800;
             cursor: pointer;
-            transition: 0.15s;
-            font-family: inherit;
         }
 
-        .option-btn.correct {
-            background: #15803D;
-            border-color: #4ADE80;
+        .hint-banner {
+            background: rgba(46, 196, 182, 0.12);
+            color: var(--secondary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            text-align: center;
+            font-weight: bold;
         }
 
-        .option-btn.wrong {
-            background: #B91C1C;
-            border-color: #F87171;
-        }
-
-        .sentence-answer-box {
-            min-height: 60px;
-            background: #0F172A;
-            border: 2px dashed var(--primary);
-            border-radius: 16px;
-            padding: 10px;
+        .story-paragraph {
+            line-height: 2.3;
+            font-size: 1.38rem;
+            font-weight: 700;
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            justify-content: center;
-            align-items: center;
+        }
+
+        .line-break {
+            flex-basis: 100%;
+            height: 6px;
+        }
+
+        .tap-word {
+            background: rgba(255,255,255,0.05);
+            padding: 2px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 1.5px solid transparent;
+        }
+
+        .tap-word:active, .tap-word.speaking {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.06);
+            border-color: #fff;
+        }
+
+        .dictation-card {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 16px;
+            border: 2px solid var(--primary);
+            text-align: center;
             margin-bottom: 14px;
         }
 
-        .word-chips-pool {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 15px;
+        .dict-progress {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: bold;
         }
 
-        .word-chip {
-            background: #1E293B;
-            border: 2px solid var(--secondary);
-            color: #fff;
-            padding: 10px 16px;
+        .dict-listen-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 159, 28, 0.4);
+        }
+
+        .slate-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 210px;
+            background: #111827;
+            border-radius: 20px;
+            border: 3px solid var(--secondary);
+            overflow: hidden;
+            touch-action: none;
+            margin-bottom: 12px;
+        }
+
+        #answer-reveal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: rgba(250, 204, 21, 0.35);
+            pointer-events: none;
+            white-space: nowrap;
+            display: none;
+        }
+
+        canvas {
+            position: relative;
+            z-index: 2;
+            cursor: crosshair;
+        }
+
+        .slate-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .s-btn {
+            padding: 11px;
             border-radius: 14px;
+            border: none;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-clear { background: var(--accent); color: #fff; }
+        .btn-reveal { background: var(--gold); color: #000; }
+        .btn-next-word {
+            grid-column: 1 / -1;
+            background: var(--secondary);
+            color: #000;
+            padding: 13px;
+            font-size: 1rem;
+        }
+
+        .exam-card {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 20px 16px;
+            border: 2px solid var(--secondary);
+            text-align: center;
+        }
+
+        .exam-q-num {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .exam-question {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .exam-speak-btn {
+            background: rgba(255, 159, 28, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .exam-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .exam-opt-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: 2px solid #334155;
+            background: #1E293B;
+            color: #fff;
             font-size: 1.15rem;
             font-weight: 800;
             cursor: pointer;
             font-family: inherit;
         }
 
-        .word-chip.used {
-            opacity: 0.25;
-            pointer-events: none;
-        }
-
-        .check-sentence-btn {
-            width: 100%;
-            padding: 14px;
-            border-radius: 16px;
-            border: none;
-            background: var(--primary);
-            color: #000;
-            font-size: 1.1rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        #result-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 5000;
-            background: rgba(11, 13, 18, 0.88);
-            backdrop-filter: blur(5px);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-card {
-            background: var(--card-bg);
-            border: 3px solid var(--gold);
-            border-radius: 26px;
-            padding: 28px 20px;
-            width: 100%;
-            max-width: 360px;
-            text-align: center;
-            animation: popIn 0.3s ease;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-emoji { font-size: 4rem; margin-bottom: 10px; }
-        .modal-title { font-size: 1.6rem; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-        .modal-sub { font-size: 1rem; color: #cbd5e1; margin-bottom: 20px; }
-
-        .modal-btn {
-            width: 100%;
-            padding: 14px;
-            border-radius: 16px;
-            border: none;
-            background: var(--secondary);
-            color: #000;
-            font-size: 1.1rem;
-            font-weight: 800;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
+        .exam-opt-btn.correct { background: #15803D; border-color: #4ADE80; }
+        .exam-opt-btn.wrong { background: #B91C1C; border-color: #F87171; }
     </style>
-    </head>
-    <body>
+  </head>
+  <body>
 
     <div id="splash-screen">
         <div class="splash-loader-box">
@@ -465,46 +456,58 @@
                     <circle cx="65" cy="54" r="3" fill="#FB7185" opacity="0.7"/>
                 </svg>
             </div>
-            <div class="loading-text">അക്ഷരക്കോട്ട തുറക്കുന്നു...</div>
+            <div class="loading-text">അക്ഷരക്കളരി തുറക്കുന്നു...</div>
         </div>
     </div>
 
     <header>
-        <h1>🏰 അക്ഷരക്കോട്ട</h1>
-        <div class="star-counter" id="total-stars">⭐ 0 / 60</div>
+        <h1>📚 അക്ഷരക്കളരി</h1>
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('ml', this)">മലയാളം</button>
+            <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        </div>
     </header>
 
-    <div class="lang-tabs">
-        <button class="tab-btn active" onclick="switchLang('ml', this)">മലയാളം (20 സ്റ്റേജ്)</button>
-        <button class="tab-btn" onclick="switchLang('en', this)">English (20 Stages)</button>
+    <div class="lesson-bar" id="lesson-bar"></div>
+
+    <div class="window-tabs">
+        <button class="win-btn active" id="tab-read" onclick="switchWindow('read')">📖 വായന</button>
+        <button class="win-btn" id="tab-write" onclick="switchWindow('write')">✍️ കേട്ടെഴുത്ത്</button>
+        <button class="win-btn" id="tab-exam" onclick="switchWindow('exam')">📝 പരീക്ഷ</button>
     </div>
 
-    <div id="map-view"></div>
-
-    <div id="game-view">
-        <div class="game-top-bar">
-            <button class="back-btn" onclick="closeGame()">⬅️ സ്റ്റേജുകൾ</button>
-            <div class="stage-badge" id="stage-label">സ്റ്റേജ് 1</div>
-            <div class="hearts-box" id="hearts-display">❤️❤️❤️</div>
+    <div class="window-panel active" id="win-read">
+        <div class="story-box">
+            <div class="story-top">
+                <div class="story-heading" id="story-title">കഥയുടെ പേര്</div>
+                <button class="read-all-btn" onclick="readWholeStory()">🔊 മുഴുവൻ കേൾക്കാം</button>
+            </div>
+            <div class="hint-banner">💡 സ്വയം വായിക്കൂ! വായിക്കാൻ പ്രയാസമുള്ള വാക്കിൽ തൊട്ടാൽ ആ വാക്ക് പറഞ്ഞുതരും.</div>
+            <div class="story-paragraph" id="story-content"></div>
         </div>
-
-        <div class="question-card">
-            <div class="q-type-label" id="q-type-text">കൂട്ടക്ഷരം കണ്ടെത്താം</div>
-            <div class="q-main-text" id="q-prompt-text">ചോദ്യം ഇവിടെ വരും</div>
-            <button class="speak-q-btn" onclick="speakCurrentQuestion()">🔊 ചോദ്യം കേൾക്കാം</button>
-        </div>
-
-        <div id="interactive-area" style="width: 100%;"></div>
     </div>
 
-    <div id="result-modal">
-        <div class="modal-card">
-            <div class="modal-emoji" id="modal-emoji">🏆</div>
-            <div class="modal-title" id="modal-title">മിടുക്കൻ!</div>
-            <div class="modal-sub" id="modal-sub">സ്റ്റേജ് 1 വിജയിച്ചു!</div>
-            <button class="modal-btn" id="modal-next-btn">അടുത്ത സ്റ്റേജ് ➡️</button>
-            <button class="modal-btn" style="background:#334155; color:#fff;" onclick="closeModalToMap()">സ്റ്റേജ് ലിസ്റ്റ്</button>
+    <div class="window-panel" id="win-write">
+        <div class="dictation-card">
+            <div class="dict-progress" id="dict-counter">വാക്ക് 1 / 5</div>
+            <button class="dict-listen-btn" onclick="speakDictationWord()">🔊 വാക്ക് കേൾക്കാം</button>
+            <div style="font-size:0.85rem; color:#cbd5e1; margin-top:8px;">ശബ്ദം കേട്ട് താഴെയുള്ള കോളത്തിൽ വിരൽ കൊണ്ട് എഴുതൂ!</div>
         </div>
+
+        <div class="slate-wrapper">
+            <div id="answer-reveal">വാക്ക്</div>
+            <canvas id="writeCanvas" width="340" height="210"></canvas>
+        </div>
+
+        <div class="slate-actions">
+            <button class="s-btn btn-clear" onclick="clearSlate()">🗑️ മായ്ക്കുക</button>
+            <button class="s-btn btn-reveal" onclick="toggleAnswerReveal()">👁️ ഉത്തരം നോക്കാം</button>
+            <button class="s-btn btn-next-word" onclick="nextDictationWord()">അടുത്ത വാക്ക് ➡️</button>
+        </div>
+    </div>
+
+    <div class="window-panel" id="win-exam">
+        <div class="exam-card" id="exam-container"></div>
     </div>
 
     <script>
@@ -527,402 +530,333 @@
             }, 90);
         });
 
-        const stagesDB = {
+        const lessonsDB = {
             ml: [
-                { stage: 1, world: 1, type: 'choice', tag: 'കൂട്ടക്ഷരം', prompt: 'വിട്ടുപോയ അക്ഷരം ഏത്?\n"പൂ _ ച്ച" 🐱', speak: 'വിട്ടുപോയ അക്ഷരം ഏത്? പൂച്ച', options: ['ച്ച', 'ഛ', 'ശ'], answer: 'ച്ച' },
-                { stage: 2, world: 1, type: 'choice', tag: 'കൂട്ടക്ഷരം', prompt: 'ശരിയായ വാക്ക് ഏത്?\n"ച _ ക്രം" 🛞', speak: 'ശരിയായ വാക്ക് ഏത്? ചക്രം', options: ['ഗ്ര', 'ക്ര', 'ത്ര'], answer: 'ക്ര' },
-                { stage: 3, world: 1, type: 'choice', tag: 'കൂട്ടക്ഷരം', prompt: 'വിട്ടുപോയ അക്ഷരം ഏത്?\n"മാ _ ങ്ങ" 🥭', speak: 'വിട്ടുപോയ അക്ഷരം ഏത്? മാങ്ങ', options: ['ങ്ങ', 'ഞ്ഞ', 'ണ്ണ'], answer: 'ങ്ങ' },
-                { stage: 4, world: 1, type: 'choice', tag: 'ചില്ലക്ഷരം', prompt: 'ശരിയായ ചില്ലക്ഷരം ഏത്?\n"മയി _ " 🦚', speak: 'ശരിയായ ചില്ലക്ഷരം ഏത്? മയിൽ', options: ['ൽ', 'ൾ', 'ൻ'], answer: 'ൽ' },
-                { stage: 5, world: 1, boss: true, type: 'choice', tag: '👑 ബോസ്സ് ചലഞ്ച് 1', prompt: 'ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ:\n"ന _ ക്ഷ _ ത്രം" ⭐', speak: 'ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ: നക്ഷത്രം', options: ['ക്ഷ - ത്ര', 'ശ - ത്ര', 'ക്ഷ - ത'], answer: 'ക്ഷ - ത്ര' },
-
-                { stage: 6, world: 2, type: 'choice', tag: 'വിപരീതപദം', prompt: '"രാത്രി" 🌙 എന്നതിന്റെ വിപരീതപദം ഏത്?', speak: 'രാത്രി എന്നതിന്റെ വിപരീതപദം ഏത്?', options: ['പകൽ', 'ഇരുട്ട്', 'സന്ധ്യ'], answer: 'പകൽ' },
-                { stage: 7, world: 2, type: 'choice', tag: 'വിപരീതപദം', prompt: '"സന്തോഷം" 😊 എന്നതിന്റെ വിപരീതപദം?', speak: 'സന്തോഷം എന്നതിന്റെ വിപരീതപദം ഏത്?', options: ['ചിരി', 'സങ്കടം', 'ദേഷ്യം'], answer: 'സങ്കടം' },
-                { stage: 8, world: 2, type: 'choice', tag: 'വിപരീതപദം', prompt: '"വലുത്" 🐘 എന്നതിന്റെ വിപരീതപദം?', speak: 'വലുത് എന്നതിന്റെ വിപരീതപദം ഏത്?', options: ['ചെറുത്', 'നീളം', 'ഭാരം'], answer: 'ചെറുത്' },
-                { stage: 9, world: 2, type: 'choice', tag: 'വിപരീതപദം', prompt: '"മുകളിൽ" ⬆️ എന്നതിന്റെ വിപരീതപദം?', speak: 'മുകളിൽ എന്നതിന്റെ വിപരീതപദം ഏത്?', options: ['അകലെ', 'താഴെ', 'അടുത്ത്'], answer: 'താഴെ' },
-                { stage: 10, world: 2, boss: true, type: 'choice', tag: '👑 ബോസ്സ് ചലഞ്ച് 2', prompt: '"കഠിനം" 🪨 എന്നതിന്റെ വിപരീതപദം?', speak: 'കഠിനം എന്നതിന്റെ വിപരീതപദം ഏത്?', options: ['ലളിതം', 'ഭാരം', 'ശക്തി'], answer: 'ലളിതം' },
-
-                { stage: 11, world: 3, type: 'sentence', tag: 'വാക്യം നിർമ്മിക്കാം', prompt: 'വാക്കുകൾ ശരിയായ ക്രമത്തിലാക്കൂ:', speak: 'വാക്കുകൾ ശരിയായ ക്രമത്തിലാക്കി വാക്യമുണ്ടാക്കൂ', words: ['പഴം', 'തിന്നുന്നു', 'കുരങ്ങൻ'], answer: 'കുരങ്ങൻ പഴം തിന്നുന്നു' },
-                { stage: 12, world: 3, type: 'sentence', tag: 'വാക്യം നിർമ്മിക്കാം', prompt: 'ശരിയായ വാക്യം ഉണ്ടാക്കൂ:', speak: 'ശരിയായ വാക്യം ഉണ്ടാക്കൂ', words: ['ഉദിക്കുന്നു', 'സൂര്യൻ', 'കിഴക്ക്'], answer: 'സൂര്യൻ കിഴക്ക് ഉദിക്കുന്നു' },
-                { stage: 13, world: 3, type: 'sentence', tag: 'വാക്യം നിർമ്മിക്കാം', prompt: 'വാക്കുകൾ അടുക്കി വെക്കൂ:', speak: 'വാക്കുകൾ അടുക്കി വെച്ച് വാക്യമുണ്ടാക്കൂ', words: ['പറക്കുന്നു', 'ആകാശത്ത്', 'പക്ഷികൾ'], answer: 'ആകാശത്ത് പക്ഷികൾ പറക്കുന്നു' },
-                { stage: 14, world: 3, type: 'sentence', tag: 'വാക്യം നിർമ്മിക്കാം', prompt: 'ശരിയായ വാക്യം ഏത്?', speak: 'വാക്കുകൾ ചേർത്ത് ശരിയായ വാക്യം ഉണ്ടാക്കൂ', words: ['ദേശീയ', 'മയിൽ', 'പക്ഷിയാണ്'], answer: 'മയിൽ ദേശീയ പക്ഷിയാണ്' },
-                { stage: 15, world: 3, boss: true, type: 'sentence', tag: '👑 ബോസ്സ് ചലഞ്ച് 3', prompt: 'ഈ വലിയ വാക്യം ശരിയാക്കൂ:', speak: 'വാക്കുകൾ ക്രമത്തിലാക്കി വലിയ വാക്യം ശരിയാക്കൂ', words: ['നല്ല', 'ശീലമാണ്', 'വായന', 'ഒരു'], answer: 'വായന ഒരു നല്ല ശീലമാണ്' },
-
-                { stage: 16, world: 4, type: 'choice', tag: 'കടങ്കഥ', prompt: 'വാലില്ലാത്ത കുരങ്ങൻ, വായുവിലൂടെ പറക്കും? 🪁', speak: 'വാലില്ലാത്ത കുരങ്ങൻ, വായുവിലൂടെ പറക്കും. ആരാണത്?', options: ['പട്ടം', 'തത്ത', 'വിമാനം'], answer: 'പട്ടം' },
-                { stage: 17, world: 4, type: 'choice', tag: 'കടങ്കഥ', prompt: 'അമ്മ കല്ലിലും മകൾ മരത്തിലും? 🌿', speak: 'അമ്മ കല്ലിലും മകൾ മരത്തിലും. എന്താണത്?', options: ['അമ്മിക്കല്ല്', 'മാങ്ങ', 'തേങ്ങ'], answer: 'അമ്മിക്കല്ല്' },
-                { stage: 18, world: 4, type: 'choice', tag: 'പൊതുവിജ്ഞാനം', prompt: 'കേരളത്തിന്റെ സംസ്ഥാന മൃഗം ഏതാണ്? 🐘', speak: 'കേരളത്തിന്റെ സംസ്ഥാന മൃഗം ഏതാണ്?', options: ['ആന', 'കടുവ', 'മാൻ'], answer: 'ആന' },
-                { stage: 19, world: 4, type: 'choice', tag: 'കടങ്കഥ', prompt: 'കണ്ണുണ്ട് കാണില്ല, കാലുണ്ട് നടക്കില്ല? 🪑', speak: 'കണ്ണുണ്ട് കാണില്ല, കാലുണ്ട് നടക്കില്ല. എന്താണത്?', options: ['കസേര', 'കട്ടിൽ', 'മേശ'], answer: 'കസേര' },
-                { stage: 20, world: 4, boss: true, type: 'choice', tag: '🏆 ഗ്രാൻഡ് ഫിനാലെ', prompt: 'ഇന്ത്യയുടെ ദേശീയ പുഷ്പം ഏതാണ്? 🪷', speak: 'അവസാന ചോദ്യം! ഇന്ത്യയുടെ ദേശീയ പുഷ്പം ഏതാണ്?', options: ['താമര', 'മുല്ല', 'റോസാപ്പൂവ്'], answer: 'താമര' }
+                {
+                    id: 0,
+                    title: '📖 കഥ 1: ബുദ്ധിമാനായ കാക്ക',
+                    lines: [
+                        'ഒരു ദിവസം ഒരു കാക്കയ്ക്ക് നന്നായി ദാഹിച്ചു.',
+                        'വെള്ളം തേടി കാക്ക അവിടെയെല്ലാം പറന്നു.',
+                        'അവസാനം ഒരു കുടത്തിൽ കുറച്ചു വെള്ളം കണ്ടു.',
+                        'കാക്ക ചെറിയ കല്ലുകൾ കൊത്തിയെടുത്ത് കുടത്തിൽ ഇട്ടു.',
+                        'വെള്ളം മുകളിലേക്ക് പൊങ്ങിവന്നു. കാക്ക സന്തോഷത്തോടെ വെള്ളം കുടിച്ചു.'
+                    ],
+                    dictationWords: ['കാക്ക', 'വെള്ളം', 'കുടം', 'കല്ലുകൾ', 'സന്തോഷം'],
+                    exam: [
+                        { q: 'കാക്കയ്ക്ക് എന്തിനാണ് ദാഹിച്ചത്?', options: ['വിശപ്പ് കാരണം', 'നന്നായി ദാഹിച്ചതുകൊണ്ട്', 'ഉറങ്ങാൻ വേണ്ടി'], ans: 'നന്നായി ദാഹിച്ചതുകൊണ്ട്' },
+                        { q: 'കാക്ക എവിടെയാണ് വെള്ളം കണ്ടത്?', options: ['കുളത്തിൽ', 'കുടത്തിൽ', 'പുഴയിൽ'], ans: 'കുടത്തിൽ' },
+                        { q: 'വെള്ളം മുകളിലേക്ക് വരാൻ കാക്ക കുടത്തിൽ എന്തിട്ടു?', options: ['ഇലകൾ', 'ചെറിയ കല്ലുകൾ', 'പഴങ്ങൾ'], ans: 'ചെറിയ കല്ലുകൾ' }
+                    ]
+                },
+                {
+                    id: 1,
+                    title: '🎶 കവിത: പൂമ്പാറ്റ',
+                    lines: [
+                        'പൂവുകൾ തേടി പറക്കും പൂമ്പാറ്റ,',
+                        'പലനിറമുള്ളൊരു സുന്ദരി പൂമ്പാറ്റ.',
+                        'തേൻ കുടിച്ചങ്ങനെ പാറി നടക്കുന്നു,',
+                        'പൂന്തോട്ടമാകെ ചിരിച്ചു കളിക്കുന്നു.'
+                    ],
+                    dictationWords: ['പൂമ്പാറ്റ', 'പൂവുകൾ', 'സുന്ദരി', 'പൂന്തോട്ടം', 'ചിരിച്ചു'],
+                    exam: [
+                        { q: 'പൂമ്പാറ്റ എന്താണ് തേടി പറക്കുന്നത്?', options: ['പൂവുകൾ', 'കല്ലുകൾ', 'മഴ'], ans: 'പൂവുകൾ' },
+                        { q: 'പൂമ്പാറ്റ പൂക്കളിൽ നിന്ന് എന്താണ് കുടിക്കുന്നത്?', options: ['വെള്ളം', 'തേൻ', 'പാൽ'], ans: 'തേൻ' },
+                        { q: 'പൂമ്പാറ്റ എവിടെയാണ് ചിരിച്ചു കളിക്കുന്നത്?', options: ['കാട്ടിൽ', 'പൂന്തോട്ടത്തിൽ', 'വീട്ടിൽ'], ans: 'പൂന്തോട്ടത്തിൽ' }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: '📖 കഥ 2: മുയലും ആമയും',
+                    lines: [
+                        'വേഗത്തിൽ ഓടുന്ന മുയലിന് വലിയ അഹങ്കാരമായിരുന്നു.',
+                        'പതുക്കെ നടക്കുന്ന ആമയെ മുയൽ കളിയാക്കി.',
+                        'അവർ തമ്മിൽ ഒരു ഓട്ടമത്സരം നടന്നു.',
+                        'മുയൽ വഴിയിൽ കിടന്നുറങ്ങി. ആമ വിശ്രമിക്കാതെ നടന്നു.',
+                        'അവസാനം ആമ മത്സരത്തിൽ വിജയിച്ചു.'
+                    ],
+                    dictationWords: ['മുയൽ', 'അഹങ്കാരം', 'ആമ', 'മത്സരം', 'വിജയിച്ചു'],
+                    exam: [
+                        { q: 'ആർക്കാണ് വലിയ അഹങ്കാരമുണ്ടായിരുന്നത്?', options: ['ആമയ്ക്ക്', 'മുയലിന്', 'സിംഹത്തിന്'], ans: 'മുയലിന്' },
+                        { q: 'ഓട്ടമത്സരത്തിനിടയിൽ മുയൽ എന്തു ചെയ്തു?', options: ['കിടന്നുറങ്ങി', 'വെള്ളം കുടിച്ചു', 'പാട്ടുപാടി'], ans: 'കിടന്നുറങ്ങി' },
+                        { q: 'മത്സരത്തിൽ ആരാണ് വിജയിച്ചത്?', options: ['മുയൽ', 'ആമ', 'കുറുക്കൻ'], ans: 'ആമ' }
+                    ]
+                }
             ],
-                            en: [
-                { stage: 1, world: 1, type: 'choice', tag: 'Phonics Blend', prompt: 'Complete the word:\n" _ _ I P " 🚢', speak: 'Complete the word: Ship', options: ['SH', 'CH', 'TH'], answer: 'SH' },
-                { stage: 2, world: 1, type: 'choice', tag: 'Spelling', prompt: 'Find missing letters:\n" T R _ _ N " 🚆', speak: 'Find missing letters for Train', options: ['AI', 'EA', 'OO'], answer: 'AI' },
-                { stage: 3, world: 1, type: 'choice', tag: 'Spelling', prompt: 'Complete the word:\n" E L E P H _ N T " 🐘', speak: 'Complete the word: Elephant', options: ['A', 'E', 'O'], answer: 'A' },
-                { stage: 4, world: 1, type: 'choice', tag: 'Phonics Blend', prompt: 'Complete the word:\n" _ _ A I R " 🪑', speak: 'Complete the word: Chair', options: ['CH', 'SH', 'WH'], answer: 'CH' },
-                { stage: 5, world: 1, boss: true, type: 'choice', tag: '👑 Boss Challenge 1', prompt: 'Choose correct spelling:\n" B U T T E R _ _ Y " 🦋', speak: 'Choose correct spelling for Butterfly', options: ['FL', 'FR', 'PL'], answer: 'FL' },
-
-                { stage: 6, world: 2, type: 'choice', tag: 'Opposites', prompt: 'Opposite of "HOT" 🔥 is:', speak: 'What is the opposite of Hot?', options: ['COLD', 'WARM', 'DRY'], answer: 'COLD' },
-                { stage: 7, world: 2, type: 'choice', tag: 'Opposites', prompt: 'Opposite of "FAST" 🐇 is:', speak: 'What is the opposite of Fast?', options: ['SLOW', 'QUICK', 'RUN'], answer: 'SLOW' },
-                { stage: 8, world: 2, type: 'choice', tag: 'Opposites', prompt: 'Opposite of "HEAVY" 🪨 is:', speak: 'What is the opposite of Heavy?', options: ['LIGHT', 'BIG', 'HARD'], answer: 'LIGHT' },
-                { stage: 9, world: 2, type: 'choice', tag: 'Opposites', prompt: 'Opposite of "HAPPY" 😊 is:', speak: 'What is the opposite of Happy?', options: ['SAD', 'GLAD', 'KIND'], answer: 'SAD' },
-                { stage: 10, world: 2, boss: true, type: 'choice', tag: '👑 Boss Challenge 2', prompt: 'Opposite of "STRONG" 💪 is:', speak: 'What is the opposite of Strong?', options: ['WEAK', 'TALL', 'BRAVE'], answer: 'WEAK' },
-
-                { stage: 11, world: 3, type: 'sentence', tag: 'Sentence Builder', prompt: 'Arrange the words in order:', speak: 'Arrange the words to make a sentence', words: ['is', 'The', 'shining', 'sun'], answer: 'The sun is shining' },
-                { stage: 12, world: 3, type: 'sentence', tag: 'Sentence Builder', prompt: 'Make a correct sentence:', speak: 'Make a correct sentence', words: ['love', 'I', 'books', 'reading'], answer: 'I love reading books' },
-                { stage: 13, world: 3, type: 'sentence', tag: 'Sentence Builder', prompt: 'Put the words in order:', speak: 'Put the words in order', words: ['in', 'Birds', 'sky', 'fly', 'the'], answer: 'Birds fly in the sky' },
-                { stage: 14, world: 3, type: 'sentence', tag: 'Sentence Builder', prompt: 'Build the sentence:', speak: 'Build the sentence', words: ['fastest', 'Cheetah', 'the', 'is', 'animal'], answer: 'Cheetah is the fastest animal' },
-                { stage: 15, world: 3, boss: true, type: 'sentence', tag: '👑 Boss Challenge 3', prompt: 'Solve the Boss Sentence:', speak: 'Solve the boss sentence', words: ['gives', 'us', 'fresh', 'Trees', 'air'], answer: 'Trees gives us fresh air' },
-
-                { stage: 16, world: 4, type: 'choice', tag: 'Riddle', prompt: 'Which animal is called the Ship of the Desert? 🐫', speak: 'Which animal is called the Ship of the Desert?', options: ['Camel', 'Horse', 'Lion'], answer: 'Camel' },
-                { stage: 17, world: 4, type: 'choice', tag: 'GK Quiz', prompt: 'How many days are there in a leap year? 📅', speak: 'How many days are there in a leap year?', options: ['366', '365', '360'], answer: '366' },
-                { stage: 18, world: 4, type: 'choice', tag: 'Riddle', prompt: 'What has hands but cannot clap? ⏰', speak: 'What has hands but cannot clap?', options: ['Clock', 'Monkey', 'Robot'], answer: 'Clock' },
-                { stage: 19, world: 4, type: 'choice', tag: 'GK Quiz', prompt: 'Which planet is known as the Red Planet? 🪐', speak: 'Which planet is known as the Red Planet?', options: ['Mars', 'Earth', 'Venus'], answer: 'Mars' },
-                { stage: 20, world: 4, boss: true, type: 'choice', tag: '🏆 Grand Finale', prompt: 'Which is the largest ocean in the world? 🌊', speak: 'Final Question! Which is the largest ocean in the world?', options: ['Pacific Ocean', 'Indian Ocean', 'Atlantic Ocean'], answer: 'Pacific Ocean' }
-            ]
-        };
-
-        const worldNames = {
-            ml: [
-                { id: 1, title: '🌍 ലോകം 1: കൂട്ടക്ഷര ഗുഹ (1-5)' },
-                { id: 2, title: '🌲 ലോകം 2: വിപരീതപദ കാട് (6-10)' },
-                { id: 3, title: '🌉 ലോകം 3: വാക്യ പാലം (11-15)' },
-                { id: 4, title: '🏰 ലോകം 4: കടങ്കഥ കൊട്ടാരം (16-20)' }
-            ],
-            en: [
-                { id: 1, title: '🌍 World 1: Spelling Cave (1-5)' },
-                { id: 2, title: '🌲 World 2: Opposite Forest (6-10)' },
-                { id: 3, title: '🌉 World 3: Sentence Bridge (11-15)' },
-                { id: 4, title: '🏰 World 4: Riddle Castle (16-20)' }
+              en: [
+                {
+                    id: 0,
+                    title: '📖 Story 1: The Kind Lion',
+                    lines: [
+                        'A big lion was sleeping under a shady tree.',
+                        'A little mouse ran over the lion and woke him up.',
+                        'The lion caught the mouse, but let him go kindly.',
+                        'Later, the lion was trapped in a hunter net.',
+                        'The little mouse chewed the net and saved the lion.'
+                    ],
+                    dictationWords: ['Lion', 'Sleeping', 'Mouse', 'Hunter', 'Saved'],
+                    exam: [
+                        { q: 'Where was the big lion sleeping?', options: ['Under a tree', 'In a river', 'On a hill'], ans: 'Under a tree' },
+                        { q: 'Who woke the lion up?', options: ['A bird', 'A little mouse', 'A rabbit'], ans: 'A little mouse' },
+                        { q: 'How did the mouse save the lion?', options: ['Chewed the net', 'Called friends', 'Brought water'], ans: 'Chewed the net' }
+                    ]
+                },
+                {
+                    id: 1,
+                    title: '🎶 Poem: Little Raindrops',
+                    lines: [
+                        'Pitter patter raindrops falling from the sky,',
+                        'Bringing cool fresh water as the clouds go by.',
+                        'Green trees are dancing happy in the breeze,',
+                        'Little birds are singing songs among the trees.'
+                    ],
+                    dictationWords: ['Raindrops', 'Sky', 'Water', 'Clouds', 'Dancing'],
+                    exam: [
+                        { q: 'Where are the raindrops falling from?', options: ['From the sky', 'From trees', 'From roof'], ans: 'From the sky' },
+                        { q: 'Who is dancing happy in the breeze?', options: ['Green trees', 'Big rocks', 'Cars'], ans: 'Green trees' },
+                        { q: 'What are the little birds doing?', options: ['Singing songs', 'Sleeping', 'Swimming'], ans: 'Singing songs' }
+                    ]
+                }
             ]
         };
 
         let currentLang = 'ml';
-        let activeStageObj = null;
-        let hearts = 3;
-        let selectedWords = [];
+        let currentLessonIdx = 0;
+        let dictWordIdx = 0;
+        let examQIdx = 0;
+        let examScore = 0;
         let currentAudio = null;
 
-        function getProgress() {
-            const saved = localStorage.getItem('aksharakkotta_progress_' + currentLang);
-            if (saved) return JSON.parse(saved);
-            return { unlocked: 1, stars: {} };
-        }
-
-        function saveProgress(data) {
-            localStorage.setItem('aksharakkotta_progress_' + currentLang, JSON.stringify(data));
-        }
-
-        function playTone(type) {
+        function playChime(type = 'tap') {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 const ctx = new AudioCtx();
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = type === 'win' ? 'triangle' : (type === 'wrong' ? 'sawtooth' : 'sine');
-                
-                if (type === 'win') {
-                    osc.frequency.setValueAtTime(523, ctx.currentTime);
-                    osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
-                    osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
-                } else if (type === 'wrong') {
-                    osc.frequency.setValueAtTime(220, ctx.currentTime);
-                    osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
-                } else {
-                    osc.frequency.setValueAtTime(600, ctx.currentTime);
-                }
-
-                gain.gain.setValueAtTime(0.16, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+                osc.type = type === 'win' ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(type === 'win' ? 680 : 520, ctx.currentTime);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + 0.3);
+                osc.stop(ctx.currentTime + 0.18);
             } catch (e) {}
         }
 
-        function speakText(text) {
+        function speakText(text, onEndCallback = null) {
             if (currentAudio) {
                 currentAudio.pause();
                 currentAudio = null;
             }
-            const encoded = encodeURIComponent(text);
-            const url1 = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${currentLang}&client=gtx`;
-            const audio = new Audio(url1);
+            const cleanText = text.replace(/[.,!?]/g, '');
+            const encoded = encodeURIComponent(cleanText);
+            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${currentLang}&client=gtx`;
+
+            const audio = new Audio(url);
             currentAudio = audio;
+            if (onEndCallback) audio.onended = onEndCallback;
+
             audio.play().catch(() => {
                 if ('speechSynthesis' in window) {
                     window.speechSynthesis.cancel();
-                    const u = new SpeechSynthesisUtterance(text);
+                    const u = new SpeechSynthesisUtterance(cleanText);
                     u.lang = currentLang === 'ml' ? 'ml-IN' : 'en-US';
-                    u.rate = 0.88;
+                    u.rate = 0.85;
+                    if (onEndCallback) u.onend = onEndCallback;
                     window.speechSynthesis.speak(u);
                 }
             });
         }
 
-        function switchLang(lang, btn) {
+        function setLang(lang, btn) {
             currentLang = lang;
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            currentLessonIdx = 0;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            closeGame();
-            renderMap();
+            renderLessonBar();
+            loadLesson(0);
         }
 
-        function renderMap() {
-            const mapView = document.getElementById('map-view');
-            mapView.innerHTML = '';
-            const prog = getProgress();
-            const stages = stagesDB[currentLang];
-            const worlds = worldNames[currentLang];
-
-            let totalStars = 0;
-            Object.values(prog.stars).forEach(s => totalStars += s);
-            document.getElementById('total-stars').textContent = `⭐ ${totalStars} / 60`;
-
-            worlds.forEach(w => {
-                const section = document.createElement('div');
-                section.className = 'world-section';
-                section.innerHTML = `<div class="world-title"><span>${w.title}</span></div>`;
-
-                const grid = document.createElement('div');
-                grid.className = 'stages-grid';
-
-                stages.filter(s => s.world === w.id).forEach(st => {
-                    const isUnlocked = st.stage <= prog.unlocked;
-                    const earnedStars = prog.stars[st.stage] || 0;
-
-                    const btn = document.createElement('button');
-                    btn.className = 'stage-btn ' + (earnedStars > 0 ? 'completed' : (isUnlocked ? 'unlocked' : 'locked'));
-
-                    const bossBadge = st.boss ? `<span class="boss-tag">👑</span>` : '';
-                    const starStr = isUnlocked 
-                        ? (earnedStars > 0 ? '⭐'.repeat(earnedStars) : '☆☆☆') 
-                        : '🔒';
-
-                    btn.innerHTML = `
-                        ${bossBadge}
-                        <span class="stage-num">${st.stage}</span>
-                        <span class="stage-stars">${starStr}</span>
-                    `;
-
-                    if (isUnlocked) {
-                        btn.onclick = () => startStage(st);
-                    } else {
-                        btn.onclick = () => {
-                            playTone('wrong');
-                            speakText(currentLang === 'ml' ? 'മുമ്പത്തെ സ്റ്റേജ് പൂർത്തിയാക്കൂ' : 'Complete previous stage first');
-                        };
-                    }
-
-                    grid.appendChild(btn);
-                });
-
-                section.appendChild(grid);
-                mapView.appendChild(section);
-            });
-        }
-
-        function startStage(stageObj) {
-            playTone('tap');
-            activeStageObj = stageObj;
-            hearts = 3;
-            selectedWords = [];
-
-            document.getElementById('map-view').style.display = 'none';
-            document.getElementById('game-view').style.display = 'flex';
-            document.getElementById('stage-label').textContent = (currentLang === 'ml' ? 'സ്റ്റേജ് ' : 'Stage ') + stageObj.stage;
-            document.getElementById('q-type-text').textContent = stageObj.tag;
-            document.getElementById('q-prompt-text').innerText = stageObj.prompt;
-            updateHearts();
-
-            const area = document.getElementById('interactive-area');
-            area.innerHTML = '';
-
-            if (stageObj.type === 'choice') {
-                const list = document.createElement('div');
-                list.className = 'options-list';
-
-                stageObj.options.forEach(opt => {
-                    const btn = document.createElement('button');
-                    btn.className = 'option-btn';
-                    btn.textContent = opt;
-                    btn.onclick = () => checkChoiceAnswer(opt, btn);
-                    list.appendChild(btn);
-                });
-                area.appendChild(list);
-            } else if (stageObj.type === 'sentence') {
-                renderSentenceBuilder(area, stageObj);
-            }
-
-            speakText(stageObj.speak);
-        }
-
-        function speakCurrentQuestion() {
-            if (activeStageObj) speakText(activeStageObj.speak);
-        }
-
-        function updateHearts() {
-            document.getElementById('hearts-display').textContent = '❤️'.repeat(hearts) + '🖤'.repeat(3 - hearts);
-        }
-
-        function checkChoiceAnswer(selected, btn) {
-            if (selected === activeStageObj.answer) {
-                btn.classList.add('correct');
-                playTone('win');
-                speakText(currentLang === 'ml' ? 'മിടുക്കൻ! ശരിയുത്തരം!' : 'Awesome! Correct answer!');
-                setTimeout(() => completeStage(), 900);
-            } else {
-                btn.classList.add('wrong');
-                playTone('wrong');
-                hearts--;
-                updateHearts();
-                if (hearts <= 0) {
-                    setTimeout(() => failStage(), 700);
-                } else {
-                    speakText(currentLang === 'ml' ? 'ഒന്നുകൂടി ശ്രമിക്കൂ' : 'Try again');
-                }
-            }
-        }
-
-        function renderSentenceBuilder(container, stageObj) {
-            const ansBox = document.createElement('div');
-            ansBox.className = 'sentence-answer-box';
-            ansBox.id = 'sentence-ans-box';
-            ansBox.innerHTML = `<span style="color:#64748b; font-size:0.9rem;">${currentLang === 'ml' ? 'താഴെയുള്ള വാക്കുകളിൽ തൊട്ട് വാക്യം ഉണ്ടാക്കൂ...' : 'Tap words below in order...'}</span>`;
-
-            const pool = document.createElement('div');
-            pool.className = 'word-chips-pool';
-
-            stageObj.words.forEach((word, index) => {
+        function renderLessonBar() {
+            const bar = document.getElementById('lesson-bar');
+            bar.innerHTML = '';
+            lessonsDB[currentLang].forEach((lesson, idx) => {
                 const chip = document.createElement('button');
-                chip.className = 'word-chip';
-                chip.textContent = word;
-                chip.id = 'chip-' + index;
-                chip.onclick = () => {
-                    playTone('tap');
-                    speakText(word);
-                    chip.classList.add('used');
-                    selectedWords.push({ word, index });
-                    refreshSentenceBox();
-                };
-                pool.appendChild(chip);
+                chip.className = 'lesson-chip' + (idx === currentLessonIdx ? ' active' : '');
+                chip.textContent = lesson.title;
+                chip.onclick = () => loadLesson(idx);
+                bar.appendChild(chip);
             });
-
-            const checkBtn = document.createElement('button');
-            checkBtn.className = 'check-sentence-btn';
-            checkBtn.textContent = currentLang === 'ml' ? '✅ പരിശോധിക്കാം' : '✅ Check Sentence';
-            checkBtn.onclick = () => {
-                const formed = selectedWords.map(w => w.word).join(' ');
-                if (formed === stageObj.answer) {
-                    playTone('win');
-                    speakText(formed);
-                    setTimeout(() => completeStage(), 1200);
-                } else {
-                    playTone('wrong');
-                    hearts--;
-                    updateHearts();
-                    if (hearts <= 0) {
-                        setTimeout(() => failStage(), 700);
-                    } else {
-                        speakText(currentLang === 'ml' ? 'ക്രമം തെറ്റിപ്പോയി, ഒന്നുകൂടി നോക്കൂ' : 'Wrong order, try again');
-                        selectedWords = [];
-                        document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used'));
-                        refreshSentenceBox();
-                    }
-                }
-            };
-
-            container.appendChild(ansBox);
-            container.appendChild(pool);
-            container.appendChild(checkBtn);
         }
 
-        function refreshSentenceBox() {
-            const box = document.getElementById('sentence-ans-box');
-            box.innerHTML = '';
-            if (selectedWords.length === 0) {
-                box.innerHTML = `<span style="color:#64748b; font-size:0.9rem;">${currentLang === 'ml' ? 'താഴെയുള്ള വാക്കുകളിൽ തൊട്ട് വാക്യം ഉണ്ടാക്കൂ...' : 'Tap words below in order...'}</span>`;
+        function loadLesson(idx) {
+            currentLessonIdx = idx;
+            dictWordIdx = 0;
+            examQIdx = 0;
+            examScore = 0;
+            renderLessonBar();
+            renderReadWindow();
+            setupDictationWord();
+            renderExamQuestion();
+        }
+
+        function switchWindow(winName) {
+            document.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.window-panel').forEach(p => p.classList.remove('active'));
+
+            document.getElementById('tab-' + winName).classList.add('active');
+            document.getElementById('win-' + winName).classList.add('active');
+
+            if (winName === 'write') {
+                setupDictationWord();
+            } else if (winName === 'exam') {
+                examQIdx = 0;
+                examScore = 0;
+                renderExamQuestion();
+            }
+        }
+
+        function renderReadWindow() {
+            const lesson = lessonsDB[currentLang][currentLessonIdx];
+            document.getElementById('story-title').textContent = lesson.title;
+            const container = document.getElementById('story-content');
+            container.innerHTML = '';
+
+            lesson.lines.forEach(line => {
+                const words = line.split(' ');
+                words.forEach(w => {
+                    const span = document.createElement('span');
+                    span.className = 'tap-word';
+                    span.textContent = w;
+                    span.onclick = () => {
+                        document.querySelectorAll('.tap-word').forEach(el => el.classList.remove('speaking'));
+                        span.classList.add('speaking');
+                        speakText(w, () => span.classList.remove('speaking'));
+                    };
+                    container.appendChild(span);
+                });
+                const br = document.createElement('div');
+                br.className = 'line-break';
+                container.appendChild(br);
+            });
+        }
+
+        function readWholeStory() {
+            const lesson = lessonsDB[currentLang][currentLessonIdx];
+            speakText(lesson.lines.join(' '));
+        }
+
+        const canvas = document.getElementById('writeCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        ctx.strokeStyle = '#FF9F1C';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        canvas.addEventListener('mousedown', e => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+        canvas.addEventListener('mousemove', e => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('touchstart', e => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+        canvas.addEventListener('touchmove', e => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        function clearSlate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function setupDictationWord() {
+            clearSlate();
+            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
+            const currentW = words[dictWordIdx];
+            document.getElementById('dict-counter').textContent = (currentLang === 'ml' ? `വാക്ക് ${dictWordIdx + 1} / ${words.length}` : `Word ${dictWordIdx + 1} / ${words.length}`);
+            const reveal = document.getElementById('answer-reveal');
+            reveal.textContent = currentW;
+            reveal.style.display = 'none';
+            reveal.style.fontSize = currentW.length > 7 ? '2.2rem' : '3.2rem';
+        }
+
+        function speakDictationWord() {
+            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
+            playChime('tap');
+            speakText(words[dictWordIdx]);
+        }
+
+        function toggleAnswerReveal() {
+            const reveal = document.getElementById('answer-reveal');
+            reveal.style.display = reveal.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function nextDictationWord() {
+            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
+            dictWordIdx = (dictWordIdx + 1) % words.length;
+            setupDictationWord();
+            speakDictationWord();
+        }
+
+        function renderExamQuestion() {
+            const container = document.getElementById('exam-container');
+            const examList = lessonsDB[currentLang][currentLessonIdx].exam;
+
+            if (examQIdx >= examList.length) {
+                const stars = '⭐'.repeat(examScore) + '☆'.repeat(examList.length - examScore);
+                container.innerHTML = `
+                    <div style="padding:15px;">
+                        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+                        <h2 style="color:var(--gold); margin-bottom:8px;">${currentLang === 'ml' ? 'പരീക്ഷ പൂർത്തിയായി!' : 'Exam Completed!'}</h2>
+                        <div style="font-size:2rem; margin-bottom:10px;">${stars}</div>
+                        <p style="font-size:1.2rem; margin-bottom:18px;">${currentLang === 'ml' ? `നിങ്ങളുടെ മാർക്ക്: ${examScore} / ${examList.length}` : `Your Score: ${examScore} / ${examList.length}`}</p>
+                        <button class="s-btn btn-next-word" onclick="loadLesson(currentLessonIdx)">🔄 ${currentLang === 'ml' ? 'വീണ്ടും പരീക്ഷ എഴുതാം' : 'Retake Exam'}</button>
+                    </div>
+                `;
+                speakText(currentLang === 'ml' ? 'അഭിനന്ദനങ്ങൾ! പരീക്ഷ പൂർത്തിയായി.' : 'Congratulations! Exam completed.');
                 return;
             }
-            selectedWords.forEach((item, idx) => {
-                const span = document.createElement('button');
-                span.className = 'word-chip';
-                span.style.background = 'var(--secondary)';
-                span.style.color = '#000';
-                span.textContent = item.word;
-                span.onclick = () => {
-                    document.getElementById('chip-' + item.index).classList.remove('used');
-                    selectedWords.splice(idx, 1);
-                    refreshSentenceBox();
+
+            const qObj = examList[examQIdx];
+            container.innerHTML = `
+                <div class="exam-q-num">${currentLang === 'ml' ? `ചോദ്യം ${examQIdx + 1} / ${examList.length}` : `Question ${examQIdx + 1} / ${examList.length}`}</div>
+                <div class="exam-question">${qObj.q}</div>
+                <button class="exam-speak-btn" onclick="speakText('${qObj.q.replace(/'/g, '')}')">🔊 ചോദ്യം കേൾക്കാം</button>
+                <div class="exam-options" id="exam-opts"></div>
+            `;
+
+            const optsDiv = document.getElementById('exam-opts');
+            qObj.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'exam-opt-btn';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.exam-opt-btn').forEach(b => b.disabled = true);
+                    if (opt === qObj.ans) {
+                        btn.classList.add('correct');
+                        examScore++;
+                        playChime('win');
+                        speakText(currentLang === 'ml' ? 'ശരിയുത്തരം!' : 'Correct!');
+                    } else {
+                        btn.classList.add('wrong');
+                        speakText(currentLang === 'ml' ? 'തെറ്റിപ്പോയി' : 'Wrong answer');
+                    }
+                    setTimeout(() => {
+                        examQIdx++;
+                        renderExamQuestion();
+                    }, 1100);
                 };
-                box.appendChild(span);
+                optsDiv.appendChild(btn);
             });
         }
 
-        function completeStage() {
-            const prog = getProgress();
-            const earned = hearts;
-            if (!prog.stars[activeStageObj.stage] || earned > prog.stars[activeStageObj.stage]) {
-                prog.stars[activeStageObj.stage] = earned;
-            }
-            if (activeStageObj.stage === prog.unlocked && prog.unlocked < 20) {
-                prog.unlocked = activeStageObj.stage + 1;
-            }
-            saveProgress(prog);
-
-            const modal = document.getElementById('result-modal');
-            document.getElementById('modal-emoji').textContent = activeStageObj.stage === 20 ? '🏆🎉' : '⭐'.repeat(earned);
-            document.getElementById('modal-title').textContent = activeStageObj.stage === 20 
-                ? (currentLang === 'ml' ? 'അക്ഷരക്കോട്ട ചാമ്പ്യൻ!' : 'Grand Champion!')
-                : (currentLang === 'ml' ? 'അഭിനന്ദനങ്ങൾ!' : 'Stage Cleared!');
-            document.getElementById('modal-sub').textContent = activeStageObj.stage < 20
-                ? (currentLang === 'ml' ? `സ്റ്റേജ് ${activeStageObj.stage + 1} ഇപ്പോൾ തുറന്നിരിക്കുന്നു! 🔓` : `Stage ${activeStageObj.stage + 1} is now Unlocked! 🔓`)
-                : (currentLang === 'ml' ? '20 സ്റ്റേജുകളും വിജയകരമായി പൂർത്തിയാക്കി!' : 'You completed all 20 stages!');
-
-            const nextBtn = document.getElementById('modal-next-btn');
-            if (activeStageObj.stage < 20) {
-                nextBtn.style.display = 'block';
-                nextBtn.textContent = currentLang === 'ml' ? `സ്റ്റേജ് ${activeStageObj.stage + 1} കളിക്കാം ➡️` : `Play Stage ${activeStageObj.stage + 1} ➡️`;
-                nextBtn.onclick = () => {
-                    modal.style.display = 'none';
-                    const nextObj = stagesDB[currentLang].find(s => s.stage === activeStageObj.stage + 1);
-                    startStage(nextObj);
-                };
-            } else {
-                nextBtn.style.display = 'none';
-            }
-
-            modal.style.display = 'flex';
-        }
-
-        function failStage() {
-            const modal = document.getElementById('result-modal');
-            document.getElementById('modal-emoji').textContent = '😢';
-            document.getElementById('modal-title').textContent = currentLang === 'ml' ? 'സാരമില്ല!' : 'Out of Hearts!';
-            document.getElementById('modal-sub').textContent = currentLang === 'ml' ? 'ഒരിക്കൽ കൂടി ശ്രമിച്ച് ഈ സ്റ്റേജ് ജയിക്കൂ!' : 'Try again to unlock the next stage!';
-
-            const nextBtn = document.getElementById('modal-next-btn');
-            nextBtn.style.display = 'block';
-            nextBtn.textContent = currentLang === 'ml' ? '🔄 വീണ്ടും കളിക്കാം' : '🔄 Retry Stage';
-            nextBtn.onclick = () => {
-                modal.style.display = 'none';
-                startStage(activeStageObj);
-            };
-
-            modal.style.display = 'flex';
-        }
-
-        function closeModalToMap() {
-            document.getElementById('result-modal').style.display = 'none';
-            closeGame();
-        }
-
-        function closeGame() {
-            document.getElementById('game-view').style.display = 'none';
-            document.getElementById('map-view').style.display = 'block';
-            renderMap();
-        }
-
-        renderMap();
+        renderLessonBar();
+        loadLesson(0);
     </script>
 </body>
 </html>
