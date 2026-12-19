@@ -1,862 +1,650 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="referrer" content="no-referrer">
-    <title>അക്ഷരക്കളരി - വായന, കേട്ടെഴുത്ത് & പരീക്ഷ</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@600;800&family=Fredoka:wght@600;700&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RoboTutor - ഇംഗ്ലീഷ് പഠന റോബോട്ട്</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        :root {
-            --bg-color: #0B0D12;
-            --card-bg: #161B26;
-            --primary: #FF9F1C;
-            --secondary: #2EC4B6;
-            --accent: #E71D36;
-            --gold: #FACC15;
-            --text-light: #FFFFFF;
-        }
+    body {
+      background-color: #0b0f19;
+      color: #f0f6fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-light);
-            font-family: 'Fredoka', 'Noto Sans Malayalam', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 15px;
-            overflow-x: hidden;
-        }
+    header {
+      text-align: center;
+      padding-top: 4px;
+    }
 
-        #splash-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(11, 13, 18, 0.35);
-            backdrop-filter: blur(2px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 30px 20px 48px;
-            text-align: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
+    header h1 {
+      font-size: 1.4rem;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+    }
 
-        #splash-screen.hide {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
+    header p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
 
-        .splash-loader-box {
-            width: 82%;
-            max-width: 330px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    /* Robot Avatar Area */
+    .robot-stage {
+      background: linear-gradient(145deg, #131b2e, #0f1626);
+      border: 1px solid #1e293b;
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
 
-        .star-bar-wrapper {
-            position: relative;
-            width: 100%;
-            height: 22px;
-            background: #236B9E;
-            border: 3px solid #FDE68A;
-            border-radius: 999px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-            padding: 2px;
-        }
+    .robot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: float 3s ease-in-out infinite;
+    }
 
-        .star-bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 50%, #FACC15 100%);
-            transition: width 0.1s linear;
-        }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
 
-        .moving-star {
-            position: absolute;
-            top: 50%;
-            left: 0%;
-            transform: translate(-50%, -50%);
-            width: 44px;
-            height: 44px;
-            z-index: 10;
-            transition: left 0.1s linear;
-            animation: starWobble 1.2s infinite ease-in-out;
-        }
+    .antenna {
+      width: 4px;
+      height: 18px;
+      background: #475569;
+      position: relative;
+    }
 
-        @keyframes starWobble {
-            0%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
-            50% { transform: translate(-50%, -50%) rotate(6deg) scale(1.08); }
-        }
+    .antenna::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+      transition: background 0.3s;
+    }
 
-        .loading-text {
-            margin-top: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-        }
+    .robot.speaking .antenna::before {
+      background: #22c55e;
+      box-shadow: 0 0 18px #22c55e;
+      animation: pulse 0.5s infinite alternate;
+    }
 
-        header {
-            width: 100%;
-            max-width: 520px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.3); }
+    }
 
-        header h1 {
-            font-size: 1.3rem;
-            color: var(--primary);
-        }
+    .head {
+      width: 120px;
+      height: 86px;
+      background: #1e293b;
+      border: 3px solid #38bdf8;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      position: relative;
+    }
 
-        .lang-switch {
-            display: flex;
-            gap: 6px;
-        }
+    .head::before, .head::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 26px;
+      background: #38bdf8;
+      border-radius: 4px;
+      top: 28px;
+    }
+    .head::before { left: -11px; }
+    .head::after { right: -11px; }
 
-        .lang-btn {
-            background: var(--card-bg);
-            color: #cbd5e1;
-            border: 1.5px solid #334155;
-            padding: 6px 12px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .eyes {
+      display: flex;
+      gap: 24px;
+    }
 
-        .lang-btn.active {
-            background: var(--primary);
-            color: #000;
-            border-color: var(--primary);
-        }
+    .eye {
+      width: 18px;
+      height: 18px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: blink 4s infinite;
+    }
 
-        .lesson-bar {
-            width: 100%;
-            max-width: 520px;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-        }
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
 
-        .lesson-chip {
-            background: var(--card-bg);
-            color: #fff;
-            border: 2px solid #334155;
-            padding: 8px 14px;
-            border-radius: 14px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            white-space: nowrap;
-            cursor: pointer;
-        }
+    .mouth {
+      width: 44px;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+      padding: 0 4px;
+    }
 
-        .lesson-chip.active {
-            border-color: var(--secondary);
-            background: rgba(46, 196, 182, 0.18);
-            color: var(--secondary);
-        }
+    .bar {
+      width: 4px;
+      height: 4px;
+      background: #38bdf8;
+      border-radius: 2px;
+      transition: height 0.1s;
+    }
 
-        .window-tabs {
-            display: flex;
-            gap: 6px;
-            width: 100%;
-            max-width: 520px;
-            background: var(--card-bg);
-            padding: 5px;
-            border-radius: 18px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
+    .robot.speaking .bar {
+      background: #22c55e;
+      animation: talk 0.35s infinite ease-in-out alternate;
+    }
+    .robot.speaking .bar:nth-child(2) { animation-delay: 0.1s; }
+    .robot.speaking .bar:nth-child(3) { animation-delay: 0.2s; }
+    .robot.speaking .bar:nth-child(4) { animation-delay: 0.05s; }
+    .robot.speaking .bar:nth-child(5) { animation-delay: 0.15s; }
 
-        .win-btn {
-            flex: 1;
-            padding: 10px 4px;
-            border: none;
-            border-radius: 14px;
-            background: transparent;
-            color: #94a3b8;
-            font-size: 0.92rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    @keyframes talk {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
 
-        .win-btn.active {
-            background: var(--secondary);
-            color: #000;
-        }
+    .status-text {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: #0b0f19;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #1e293b;
+      text-align: center;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .window-panel {
-            width: 100%;
-            max-width: 520px;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            padding-bottom: 40px;
-        }
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
 
-        .window-panel.active {
-            display: flex;
-        }
+    .tab {
+      background: #161f33;
+      color: #94a3b8;
+      border: 1px solid #1e293b;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-        .story-box {
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 22px;
-            padding: 18px;
-            border: 2px solid rgba(255, 159, 28, 0.3);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-        }
+    .tab.active {
+      background: #38bdf8;
+      color: #0b0f19;
+      font-weight: 600;
+      border-color: #38bdf8;
+    }
 
-        .story-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
+    /* Lesson Card */
+    .card {
+      background: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
 
-        .story-heading {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
+    .counter {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
 
-        .read-all-btn {
-            background: rgba(255, 159, 28, 0.2);
-            color: var(--primary);
-            border: 1.5px solid var(--primary);
-            padding: 6px 12px;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .english-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
 
-        .hint-banner {
-            background: rgba(46, 196, 182, 0.12);
-            color: var(--secondary);
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            margin-bottom: 14px;
-            text-align: center;
-            font-weight: bold;
-        }
+    .pronunciation {
+      font-size: 0.95rem;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
 
-        .story-paragraph {
-            line-height: 2.3;
-            font-size: 1.38rem;
-            font-weight: 700;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+    .malayalam-meaning {
+      font-size: 1rem;
+      color: #cbd5e1;
+      background: #0b0f19;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
 
-        .line-break {
-            flex-basis: 100%;
-            height: 6px;
-        }
+    /* Action Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
 
-        .tap-word {
-            background: rgba(255,255,255,0.05);
-            padding: 2px 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.15s;
-            border: 1.5px solid transparent;
-        }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
 
-        .tap-word:active, .tap-word.speaking {
-            background: var(--gold);
-            color: #000;
-            transform: scale(1.06);
-            border-color: #fff;
-        }
+    button:active {
+      transform: scale(0.96);
+    }
 
-        .dictation-card {
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 22px;
-            padding: 16px;
-            border: 2px solid var(--primary);
-            text-align: center;
-            margin-bottom: 14px;
-        }
+    .btn-primary {
+      background: #38bdf8;
+      color: #0b0f19;
+    }
 
-        .dict-progress {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
+    .btn-slow {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+    }
 
-        .dict-listen-btn {
-            background: var(--primary);
-            color: #000;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 16px;
-            font-size: 1.15rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(255, 159, 28, 0.4);
-        }
+    .btn-mic {
+      grid-column: span 2;
+      background: #16a34a;
+      color: #ffffff;
+    }
 
-        .slate-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 340px;
-            height: 210px;
-            background: #111827;
-            border-radius: 20px;
-            border: 3px solid var(--secondary);
-            overflow: hidden;
-            touch-action: none;
-            margin-bottom: 12px;
-        }
+    .btn-mic.listening {
+      background: #ef4444;
+      animation: pulseBtn 1s infinite;
+    }
 
-        #answer-reveal {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 3.2rem;
-            font-weight: 800;
-            color: rgba(250, 204, 21, 0.35);
-            pointer-events: none;
-            white-space: nowrap;
-            display: none;
-        }
+    @keyframes pulseBtn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
 
-        canvas {
-            position: relative;
-            z-index: 2;
-            cursor: crosshair;
-        }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+    }
 
-        .slate-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            width: 100%;
-            max-width: 340px;
-        }
+    .btn-nav {
+      flex: 1;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #1e293b;
+    }
 
-        .s-btn {
-            padding: 11px;
-            border-radius: 14px;
-            border: none;
-            font-size: 0.92rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    /* Feedback Box */
+    .feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      padding: 10px;
+      border-radius: 12px;
+      display: none;
+    }
 
-        .btn-clear { background: var(--accent); color: #fff; }
-        .btn-reveal { background: var(--gold); color: #000; }
-        .btn-next-word {
-            grid-column: 1 / -1;
-            background: var(--secondary);
-            color: #000;
-            padding: 13px;
-            font-size: 1rem;
-        }
+    .feedback.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid #22c55e;
+    }
 
-        .exam-card {
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 22px;
-            padding: 20px 16px;
-            border: 2px solid var(--secondary);
-            text-align: center;
-        }
+    .feedback.try-again {
+      display: block;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+    }
 
-        .exam-q-num {
-            color: var(--secondary);
-            font-size: 0.9rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
+    /* Custom Input Box */
+    .custom-box {
+      background: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .exam-question {
-            font-size: 1.35rem;
-            font-weight: 800;
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
+    .custom-box label {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
 
-        .exam-speak-btn {
-            background: rgba(255, 159, 28, 0.2);
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 6px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            margin-bottom: 16px;
-            cursor: pointer;
-        }
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
 
-        .exam-options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    .input-row input {
+      flex: 1;
+      background: #0b0f19;
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
 
-        .exam-opt-btn {
-            width: 100%;
-            padding: 14px;
-            border-radius: 16px;
-            border: 2px solid #334155;
-            background: #1E293B;
-            color: #fff;
-            font-size: 1.15rem;
-            font-weight: 800;
-            cursor: pointer;
-            font-family: inherit;
-        }
+    .input-row input:focus {
+      border-color: #38bdf8;
+    }
 
-        .exam-opt-btn.correct { background: #15803D; border-color: #4ADE80; }
-        .exam-opt-btn.wrong { background: #B91C1C; border-color: #F87171; }
-    </style>
-  </head>
-  <body>
+    .input-row button {
+      background: #38bdf8;
+      color: #0b0f19;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
 
-    <div id="splash-screen">
-        <div class="splash-loader-box">
-            <div class="star-bar-wrapper">
-                <div class="star-bar-fill" id="star-bar-fill"></div>
-                <svg class="moving-star" id="moving-star" viewBox="0 0 100 100">
-                    <path d="M50 5 L63 34 L95 38 L71 60 L77 92 L50 76 L23 92 L29 60 L5 38 L37 34 Z" 
-                          fill="#FACC15" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/>
-                    <circle cx="41" cy="48" r="3.5" fill="#451A03"/>
-                    <circle cx="59" cy="48" r="3.5" fill="#451A03"/>
-                    <path d="M43 57 Q50 64 57 57" stroke="#451A03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                    <circle cx="35" cy="54" r="3" fill="#FB7185" opacity="0.7"/>
-                    <circle cx="65" cy="54" r="3" fill="#FB7185" opacity="0.7"/>
-                </svg>
-            </div>
-            <div class="loading-text">അക്ഷരക്കളരി തുറക്കുന്നു...</div>
-        </div>
-    </div>
-
+  <div class="container">
     <header>
-        <h1>📚 അക്ഷരക്കളരി</h1>
-        <div class="lang-switch">
-            <button class="lang-btn active" onclick="setLang('ml', this)">മലയാളം</button>
-            <button class="lang-btn" onclick="setLang('en', this)">English</button>
-        </div>
+      <h1>🤖 RoboTutor</h1>
+      <p>റോബോട്ടിനോടൊപ്പം എളുപ്പത്തിൽ ഇംഗ്ലീഷ് പഠിക്കാം</p>
     </header>
 
-    <div class="lesson-bar" id="lesson-bar"></div>
-
-    <div class="window-tabs">
-        <button class="win-btn active" id="tab-read" onclick="switchWindow('read')">📖 വായന</button>
-        <button class="win-btn" id="tab-write" onclick="switchWindow('write')">✍️ കേട്ടെഴുത്ത്</button>
-        <button class="win-btn" id="tab-exam" onclick="switchWindow('exam')">📝 പരീക്ഷ</button>
+    <!-- Robot Section -->
+    <div class="robot-stage">
+      <div class="robot" id="robot">
+        <div class="antenna"></div>
+        <div class="head">
+          <div class="eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="status-text" id="robotStatus">
+        ഹായ്! താഴെ കാണുന്ന 'കേൾക്കുക' ബട്ടൺ അമർത്തൂ.
+      </div>
     </div>
 
-    <div class="window-panel active" id="win-read">
-        <div class="story-box">
-            <div class="story-top">
-                <div class="story-heading" id="story-title">കഥയുടെ പേര്</div>
-                <button class="read-all-btn" onclick="readWholeStory()">🔊 മുഴുവൻ കേൾക്കാം</button>
-            </div>
-            <div class="hint-banner">💡 സ്വയം വായിക്കൂ! വായിക്കാൻ പ്രയാസമുള്ള വാക്കിൽ തൊട്ടാൽ ആ വാക്ക് പറഞ്ഞുതരും.</div>
-            <div class="story-paragraph" id="story-content"></div>
-        </div>
+    <!-- Category Tabs -->
+    <div class="tabs" id="tabs">
+      <div class="tab active" onclick="selectCategory('daily', this)">ദൈനംദിന സംഭാഷണം</div>
+      <div class="tab" onclick="selectCategory('greetings', this)">അടിസ്ഥാന വാക്യങ്ങൾ</div>
+      <div class="tab" onclick="selectCategory('questions', this)">ചോദ്യങ്ങൾ</div>
+      <div class="tab" onclick="selectCategory('words', this)">പ്രധാന വാക്കുകൾ</div>
     </div>
 
-    <div class="window-panel" id="win-write">
-        <div class="dictation-card">
-            <div class="dict-progress" id="dict-counter">വാക്ക് 1 / 5</div>
-            <button class="dict-listen-btn" onclick="speakDictationWord()">🔊 വാക്ക് കേൾക്കാം</button>
-            <div style="font-size:0.85rem; color:#cbd5e1; margin-top:8px;">ശബ്ദം കേട്ട് താഴെയുള്ള കോളത്തിൽ വിരൽ കൊണ്ട് എഴുതൂ!</div>
-        </div>
+    <!-- Lesson Card -->
+    <div class="card">
+      <div class="counter" id="counter">പാഠം 1 / 6</div>
+      <div class="english-text" id="englishText">How are you?</div>
+      <div class="pronunciation" id="pronunciation">ഉച്ചാരണം: ഹൗ ആർ യു?</div>
+      <div class="malayalam-meaning" id="malayalamMeaning">നിങ്ങൾക്ക് സുഖമാണോ?</div>
 
-        <div class="slate-wrapper">
-            <div id="answer-reveal">വാക്ക്</div>
-            <canvas id="writeCanvas" width="340" height="210"></canvas>
-        </div>
+      <div class="btn-grid">
+        <button class="btn-primary" onclick="speakCurrent(0.95)">🔊 കേൾക്കുക</button>
+        <button class="btn-slow" onclick="speakCurrent(0.6)">🐢 പതുക്കെ</button>
+        <button class="btn-mic" id="micBtn" onclick="startListening()">🎤 സംസാരിച്ചു നോക്കൂ</button>
+      </div>
 
-        <div class="slate-actions">
-            <button class="s-btn btn-clear" onclick="clearSlate()">🗑️ മായ്ക്കുക</button>
-            <button class="s-btn btn-reveal" onclick="toggleAnswerReveal()">👁️ ഉത്തരം നോക്കാം</button>
-            <button class="s-btn btn-next-word" onclick="nextDictationWord()">അടുത്ത വാക്ക് ➡️</button>
-        </div>
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="nav-row">
+        <button class="btn-nav" onclick="prevLesson()">⬅️ മുമ്പത്തേത്</button>
+        <button class="btn-nav" onclick="nextLesson()">അടുത്തത് ➡️</button>
+      </div>
     </div>
 
-    <div class="window-panel" id="win-exam">
-        <div class="exam-card" id="exam-container"></div>
+    <!-- Custom English Reader -->
+    <div class="custom-box">
+      <label for="customInput">ഏതെങ്കിലും ഇംഗ്ലീഷ് വാക്ക് കേട്ടു പഠിക്കാൻ ഇവിടെ ടൈപ്പ് ചെയ്യൂ:</label>
+      <div class="input-row">
+        <input type="text" id="customInput" placeholder="ഉദാ: Welcome to my shop">
+        <button onclick="speakCustom()">🔊</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const fill = document.getElementById('star-bar-fill');
-            const star = document.getElementById('moving-star');
-            const splash = document.getElementById('splash-screen');
-            let progress = 0;
+  <script>
+    const lessons = {
+      daily: [
+        { en: "How are you?", pr: "ഹൗ ആർ യു?", ml: "നിങ്ങൾക്ക് സുഖമാണോ?" },
+        { en: "I am fine, thank you.", pr: "ഐ ആം ഫൈൻ, താങ്ക് യു.", ml: "എനിക്ക് സുഖമാണ്, നന്ദി." },
+        { en: "Please come in.", pr: "പ്ലീസ് കം ഇൻ.", ml: "ദയവായി അകത്തേക്ക് വരൂ." },
+        { en: "Wait a minute, please.", pr: "വെയിറ്റ് എ മിനിറ്റ്, പ്ലീസ്.", ml: "ദയവായി ഒരു നിമിഷം കാത്തിരിക്കൂ." },
+        { en: "I will call you later.", pr: "ഐ വിൽ കോൾ യു ലേറ്റർ.", ml: "ഞാൻ നിങ്ങളെ പിന്നീട് വിളിക്കാം." },
+        { en: "Thank you so much for your help.", pr: "താങ്ക് യു സോ മച്ച് ഫോർ യുവർ ഹെൽപ്പ്.", ml: "നിങ്ങളുടെ സഹായത്തിന് വളരെ നന്ദി." }
+      ],
+      greetings: [
+        { en: "Good morning!", pr: "ഗുഡ് മോർണിംഗ്!", ml: "സുപ്രഭാതം!" },
+        { en: "Nice to meet you.", pr: "നൈസ് ടു മീറ്റ് യു.", ml: "നിങ്ങളെ പരിചയപ്പെട്ടതിൽ സന്തോഷം." },
+        { en: "Have a great day.", pr: "ഹാവ് എ ഗ്രേറ്റ് ഡേ.", ml: "നിങ്ങൾക്ക് ഒരു നല്ല ദിവസം ആശംസിക്കുന്നു." },
+        { en: "Excuse me, sir.", pr: "എക്സ്ക്യൂസ് മീ, സർ.", ml: "ക്ഷമിക്കണം, സർ." },
+        { en: "See you tomorrow.", pr: "സീ യു ടുമോറോ.", ml: "നാളെ കാണാം." }
+      ],
+      questions: [
+        { en: "What is your name?", pr: "വാട്ട് ഈസ് യുവർ നെയിം?", ml: "നിങ്ങളുടെ പേരെന്താണ്?" },
+        { en: "Where are you from?", pr: "വെയർ ആർ യു ഫ്രം?", ml: "നിങ്ങളുടെ നാട് എവിടെയാണ്?" },
+        { en: "How much does this cost?", pr: "ഹൗ മച്ച് ഡസ് ദിസ് കോസ്റ്റ്?", ml: "ഇതിന് എത്ര രൂപയാണ്?" },
+        { en: "Can you help me?", pr: "കാൻ യു ഹെൽപ്പ് മീ?", ml: "എന്നെ ഒന്ന് സഹായിക്കാമോ?" },
+        { en: "What time is it now?", pr: "വാട്ട് ടൈം ഈസ് ഇറ്റ് നൗ?", ml: "ഇപ്പോൾ സമയം എത്രയായി?" }
+      ],
+      words: [
+        { en: "Beautiful", pr: "ബ്യൂട്ടിഫുൾ", ml: "മനോഹരമായ" },
+        { en: "Important", pr: "ഇംപോർട്ടന്റ്", ml: "പ്രധാനപ്പെട്ട" },
+        { en: "Understand", pr: "അണ്ടർസ്റ്റാൻഡ്", ml: "മനസ്സിലാക്കുക" },
+        { en: "Together", pr: "ടുഗെദർ", ml: "ഒരുമിച്ച്" },
+        { en: "Confidence", pr: "കോൺഫിഡൻസ്", ml: "ആത്മവിശ്വാസം" }
+      ]
+    };
 
-            const timer = setInterval(() => {
-                progress += 6;
-                if (progress > 100) progress = 100;
-                fill.style.width = progress + '%';
-                star.style.left = progress + '%';
+    let currentCategory = 'daily';
+    let currentIndex = 0;
 
-                if (progress >= 100) {
-                    clearInterval(timer);
-                    setTimeout(() => splash.classList.add('hide'), 300);
-                }
-            }, 90);
-        });
+    const robotEl = document.getElementById('robot');
+    const statusEl = document.getElementById('robotStatus');
+    const englishEl = document.getElementById('englishText');
+    const prEl = document.getElementById('pronunciation');
+    const mlEl = document.getElementById('malayalamMeaning');
+    const counterEl = document.getElementById('counter');
+    const feedbackEl = document.getElementById('feedbackBox');
+    const micBtn = document.getElementById('micBtn');
 
-        const lessonsDB = {
-            ml: [
-                {
-                    id: 0,
-                    title: '📖 കഥ 1: ബുദ്ധിമാനായ കാക്ക',
-                    lines: [
-                        'ഒരു ദിവസം ഒരു കാക്കയ്ക്ക് നന്നായി ദാഹിച്ചു.',
-                        'വെള്ളം തേടി കാക്ക അവിടെയെല്ലാം പറന്നു.',
-                        'അവസാനം ഒരു കുടത്തിൽ കുറച്ചു വെള്ളം കണ്ടു.',
-                        'കാക്ക ചെറിയ കല്ലുകൾ കൊത്തിയെടുത്ത് കുടത്തിൽ ഇട്ടു.',
-                        'വെള്ളം മുകളിലേക്ക് പൊങ്ങിവന്നു. കാക്ക സന്തോഷത്തോടെ വെള്ളം കുടിച്ചു.'
-                    ],
-                    dictationWords: ['കാക്ക', 'വെള്ളം', 'കുടം', 'കല്ലുകൾ', 'സന്തോഷം'],
-                    exam: [
-                        { q: 'കാക്കയ്ക്ക് എന്തിനാണ് ദാഹിച്ചത്?', options: ['വിശപ്പ് കാരണം', 'നന്നായി ദാഹിച്ചതുകൊണ്ട്', 'ഉറങ്ങാൻ വേണ്ടി'], ans: 'നന്നായി ദാഹിച്ചതുകൊണ്ട്' },
-                        { q: 'കാക്ക എവിടെയാണ് വെള്ളം കണ്ടത്?', options: ['കുളത്തിൽ', 'കുടത്തിൽ', 'പുഴയിൽ'], ans: 'കുടത്തിൽ' },
-                        { q: 'വെള്ളം മുകളിലേക്ക് വരാൻ കാക്ക കുടത്തിൽ എന്തിട്ടു?', options: ['ഇലകൾ', 'ചെറിയ കല്ലുകൾ', 'പഴങ്ങൾ'], ans: 'ചെറിയ കല്ലുകൾ' }
-                    ]
-                },
-                {
-                    id: 1,
-                    title: '🎶 കവിത: പൂമ്പാറ്റ',
-                    lines: [
-                        'പൂവുകൾ തേടി പറക്കും പൂമ്പാറ്റ,',
-                        'പലനിറമുള്ളൊരു സുന്ദരി പൂമ്പാറ്റ.',
-                        'തേൻ കുടിച്ചങ്ങനെ പാറി നടക്കുന്നു,',
-                        'പൂന്തോട്ടമാകെ ചിരിച്ചു കളിക്കുന്നു.'
-                    ],
-                    dictationWords: ['പൂമ്പാറ്റ', 'പൂവുകൾ', 'സുന്ദരി', 'പൂന്തോട്ടം', 'ചിരിച്ചു'],
-                    exam: [
-                        { q: 'പൂമ്പാറ്റ എന്താണ് തേടി പറക്കുന്നത്?', options: ['പൂവുകൾ', 'കല്ലുകൾ', 'മഴ'], ans: 'പൂവുകൾ' },
-                        { q: 'പൂമ്പാറ്റ പൂക്കളിൽ നിന്ന് എന്താണ് കുടിക്കുന്നത്?', options: ['വെള്ളം', 'തേൻ', 'പാൽ'], ans: 'തേൻ' },
-                        { q: 'പൂമ്പാറ്റ എവിടെയാണ് ചിരിച്ചു കളിക്കുന്നത്?', options: ['കാട്ടിൽ', 'പൂന്തോട്ടത്തിൽ', 'വീട്ടിൽ'], ans: 'പൂന്തോട്ടത്തിൽ' }
-                    ]
-                },
-                {
-                    id: 2,
-                    title: '📖 കഥ 2: മുയലും ആമയും',
-                    lines: [
-                        'വേഗത്തിൽ ഓടുന്ന മുയലിന് വലിയ അഹങ്കാരമായിരുന്നു.',
-                        'പതുക്കെ നടക്കുന്ന ആമയെ മുയൽ കളിയാക്കി.',
-                        'അവർ തമ്മിൽ ഒരു ഓട്ടമത്സരം നടന്നു.',
-                        'മുയൽ വഴിയിൽ കിടന്നുറങ്ങി. ആമ വിശ്രമിക്കാതെ നടന്നു.',
-                        'അവസാനം ആമ മത്സരത്തിൽ വിജയിച്ചു.'
-                    ],
-                    dictationWords: ['മുയൽ', 'അഹങ്കാരം', 'ആമ', 'മത്സരം', 'വിജയിച്ചു'],
-                    exam: [
-                        { q: 'ആർക്കാണ് വലിയ അഹങ്കാരമുണ്ടായിരുന്നത്?', options: ['ആമയ്ക്ക്', 'മുയലിന്', 'സിംഹത്തിന്'], ans: 'മുയലിന്' },
-                        { q: 'ഓട്ടമത്സരത്തിനിടയിൽ മുയൽ എന്തു ചെയ്തു?', options: ['കിടന്നുറങ്ങി', 'വെള്ളം കുടിച്ചു', 'പാട്ടുപാടി'], ans: 'കിടന്നുറങ്ങി' },
-                        { q: 'മത്സരത്തിൽ ആരാണ് വിജയിച്ചത്?', options: ['മുയൽ', 'ആമ', 'കുറുക്കൻ'], ans: 'ആമ' }
-                    ]
-                }
-            ],
-              en: [
-                {
-                    id: 0,
-                    title: '📖 Story 1: The Kind Lion',
-                    lines: [
-                        'A big lion was sleeping under a shady tree.',
-                        'A little mouse ran over the lion and woke him up.',
-                        'The lion caught the mouse, but let him go kindly.',
-                        'Later, the lion was trapped in a hunter net.',
-                        'The little mouse chewed the net and saved the lion.'
-                    ],
-                    dictationWords: ['Lion', 'Sleeping', 'Mouse', 'Hunter', 'Saved'],
-                    exam: [
-                        { q: 'Where was the big lion sleeping?', options: ['Under a tree', 'In a river', 'On a hill'], ans: 'Under a tree' },
-                        { q: 'Who woke the lion up?', options: ['A bird', 'A little mouse', 'A rabbit'], ans: 'A little mouse' },
-                        { q: 'How did the mouse save the lion?', options: ['Chewed the net', 'Called friends', 'Brought water'], ans: 'Chewed the net' }
-                    ]
-                },
-                {
-                    id: 1,
-                    title: '🎶 Poem: Little Raindrops',
-                    lines: [
-                        'Pitter patter raindrops falling from the sky,',
-                        'Bringing cool fresh water as the clouds go by.',
-                        'Green trees are dancing happy in the breeze,',
-                        'Little birds are singing songs among the trees.'
-                    ],
-                    dictationWords: ['Raindrops', 'Sky', 'Water', 'Clouds', 'Dancing'],
-                    exam: [
-                        { q: 'Where are the raindrops falling from?', options: ['From the sky', 'From trees', 'From roof'], ans: 'From the sky' },
-                        { q: 'Who is dancing happy in the breeze?', options: ['Green trees', 'Big rocks', 'Cars'], ans: 'Green trees' },
-                        { q: 'What are the little birds doing?', options: ['Singing songs', 'Sleeping', 'Swimming'], ans: 'Singing songs' }
-                    ]
-                }
-            ]
-        };
+    function loadLesson() {
+      const list = lessons[currentCategory];
+      const item = list[currentIndex];
+      counterEl.textContent = `പാഠം ${currentIndex + 1} / ${list.length}`;
+      englishEl.textContent = item.en;
+      prEl.textContent = `ഉച്ചാരണം: ${item.pr}`;
+      mlEl.textContent = item.ml;
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = '';
+    }
 
-        let currentLang = 'ml';
-        let currentLessonIdx = 0;
-        let dictWordIdx = 0;
-        let examQIdx = 0;
-        let examScore = 0;
-        let currentAudio = null;
+    function selectCategory(cat, el) {
+      currentCategory = cat;
+      currentIndex = 0;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      loadLesson();
+      statusEl.textContent = 'പുതിയ വിഭാഗം തിരഞ്ഞെടുത്തു. കേൾക്കാൻ അമർത്തൂ!';
+    }
 
-        function playChime(type = 'tap') {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = type === 'win' ? 'triangle' : 'sine';
-                osc.frequency.setValueAtTime(type === 'win' ? 680 : 520, ctx.currentTime);
-                gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.18);
-            } catch (e) {}
+    function speakText(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'ഈ ബ്രൗസറിൽ ശബ്ദം പ്രവർത്തിക്കില്ല.';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      utterance.pitch = 1.05;
+
+      utterance.onstart = () => {
+        robotEl.classList.add('speaking');
+        statusEl.textContent = '🤖 റോബോട്ട് സംസാരിക്കുന്നു... ശ്രദ്ധിച്ച് കേൾക്കൂ!';
+      };
+
+      utterance.onend = () => {
+        robotEl.classList.remove('speaking');
+        statusEl.textContent = 'ഇനി നിങ്ങൾ ഇതേപോലെ പറഞ്ഞു നോക്കൂ!';
+      };
+
+      utterance.onerror = () => {
+        robotEl.classList.remove('speaking');
+        statusEl.textContent = 'ശബ്ദം പ്ലേ ചെയ്യാൻ കഴിഞ്ഞില്ല.';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrent(rate) {
+      const text = lessons[currentCategory][currentIndex].en;
+      speakText(text, rate);
+    }
+
+    function speakCustom() {
+      const input = document.getElementById('customInput').value.trim();
+      if (!input) {
+        statusEl.textContent = 'ആദ്യം എന്തെങ്കിലും ഇംഗ്ലീഷിൽ ടൈപ്പ് ചെയ്യൂ!';
+        return;
+      }
+      speakText(input, 0.9);
+    }
+
+    function nextLesson() {
+      const list = lessons[currentCategory];
+      currentIndex = (currentIndex + 1) % list.length;
+      loadLesson();
+      speakCurrent(0.95);
+    }
+
+    function prevLesson() {
+      const list = lessons[currentCategory];
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      loadLesson();
+      speakCurrent(0.95);
+    }
+
+    // Speech Recognition (Speak & Check)
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        feedbackEl.className = 'feedback try-again';
+        feedbackEl.textContent = 'നിങ്ങളുടെ ബ്രൗസറിൽ വോയ്‌സ് ചെക്കിംഗ് സപ്പോർട്ട് ഇല്ല. Google Chrome ഉപയോഗിക്കൂ.';
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      micBtn.classList.add('listening');
+      micBtn.textContent = '🔴 കേൾക്കുന്നു... ഇപ്പോൾ സംസാരിക്കൂ';
+      statusEl.textContent = '🤖 ഞാൻ ശ്രദ്ധിക്കുന്നുണ്ട്, ഇംഗ്ലീഷിൽ പറയൂ...';
+      feedbackEl.className = 'feedback';
+
+      recognition.start();
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        const target = lessons[currentCategory][currentIndex].en;
+
+        const cleanSpoken = spoken.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+        const cleanTarget = target.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+
+        if (cleanSpoken === cleanTarget || cleanTarget.includes(cleanSpoken) && cleanSpoken.length > 3) {
+          feedbackEl.className = 'feedback success';
+          feedbackEl.textContent = `🎉 കൊള്ളാം! നിങ്ങൾ പറഞ്ഞത്: "${spoken}" (വളരെ ശരിയാണ്!)`;
+          statusEl.textContent = '🤖 അടിപൊളി! അടുത്ത പാഠത്തിലേക്ക് പോകാം.';
+        } else {
+          feedbackEl.className = 'feedback try-again';
+          feedbackEl.textContent = `നിങ്ങൾ പറഞ്ഞത്: "${spoken}". ഒന്നുകൂടി കേട്ടിട്ട് ശ്രമിച്ചു നോക്കൂ!`;
+          statusEl.textContent = '🤖 കുഴപ്പമില്ല, വീണ്ടും ശ്രമിക്കാം!';
         }
+      };
 
-        function speakText(text, onEndCallback = null) {
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio = null;
-            }
-            const cleanText = text.replace(/[.,!?]/g, '');
-            const encoded = encodeURIComponent(cleanText);
-            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${currentLang}&client=gtx`;
+      recognition.onerror = () => {
+        feedbackEl.className = 'feedback try-again';
+        feedbackEl.textContent = 'വ്യക്തമായി കേട്ടില്ല. മൈക്രോഫോൺ പെർമിഷൻ നൽകി വീണ്ടും ശ്രമിക്കൂ.';
+        statusEl.textContent = '🤖 ഒന്നുകൂടി ശ്രമിച്ചു നോക്കൂ.';
+      };
 
-            const audio = new Audio(url);
-            currentAudio = audio;
-            if (onEndCallback) audio.onended = onEndCallback;
+      recognition.onend = () => {
+        micBtn.classList.remove('listening');
+        micBtn.textContent = '🎤 സംസാരിച്ചു നോക്കൂ';
+      };
+    }
 
-            audio.play().catch(() => {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const u = new SpeechSynthesisUtterance(cleanText);
-                    u.lang = currentLang === 'ml' ? 'ml-IN' : 'en-US';
-                    u.rate = 0.85;
-                    if (onEndCallback) u.onend = onEndCallback;
-                    window.speechSynthesis.speak(u);
-                }
-            });
-        }
-
-        function setLang(lang, btn) {
-            currentLang = lang;
-            currentLessonIdx = 0;
-            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderLessonBar();
-            loadLesson(0);
-        }
-
-        function renderLessonBar() {
-            const bar = document.getElementById('lesson-bar');
-            bar.innerHTML = '';
-            lessonsDB[currentLang].forEach((lesson, idx) => {
-                const chip = document.createElement('button');
-                chip.className = 'lesson-chip' + (idx === currentLessonIdx ? ' active' : '');
-                chip.textContent = lesson.title;
-                chip.onclick = () => loadLesson(idx);
-                bar.appendChild(chip);
-            });
-        }
-
-        function loadLesson(idx) {
-            currentLessonIdx = idx;
-            dictWordIdx = 0;
-            examQIdx = 0;
-            examScore = 0;
-            renderLessonBar();
-            renderReadWindow();
-            setupDictationWord();
-            renderExamQuestion();
-        }
-
-        function switchWindow(winName) {
-            document.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.window-panel').forEach(p => p.classList.remove('active'));
-
-            document.getElementById('tab-' + winName).classList.add('active');
-            document.getElementById('win-' + winName).classList.add('active');
-
-            if (winName === 'write') {
-                setupDictationWord();
-            } else if (winName === 'exam') {
-                examQIdx = 0;
-                examScore = 0;
-                renderExamQuestion();
-            }
-        }
-
-        function renderReadWindow() {
-            const lesson = lessonsDB[currentLang][currentLessonIdx];
-            document.getElementById('story-title').textContent = lesson.title;
-            const container = document.getElementById('story-content');
-            container.innerHTML = '';
-
-            lesson.lines.forEach(line => {
-                const words = line.split(' ');
-                words.forEach(w => {
-                    const span = document.createElement('span');
-                    span.className = 'tap-word';
-                    span.textContent = w;
-                    span.onclick = () => {
-                        document.querySelectorAll('.tap-word').forEach(el => el.classList.remove('speaking'));
-                        span.classList.add('speaking');
-                        speakText(w, () => span.classList.remove('speaking'));
-                    };
-                    container.appendChild(span);
-                });
-                const br = document.createElement('div');
-                br.className = 'line-break';
-                container.appendChild(br);
-            });
-        }
-
-        function readWholeStory() {
-            const lesson = lessonsDB[currentLang][currentLessonIdx];
-            speakText(lesson.lines.join(' '));
-        }
-
-        const canvas = document.getElementById('writeCanvas');
-        const ctx = canvas.getContext('2d');
-        let isDrawing = false;
-
-        ctx.strokeStyle = '#FF9F1C';
-        ctx.lineWidth = 8;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        function getPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top };
-        }
-
-        canvas.addEventListener('mousedown', e => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-        canvas.addEventListener('mousemove', e => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-        canvas.addEventListener('mouseup', () => isDrawing = false);
-        canvas.addEventListener('touchstart', e => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-        canvas.addEventListener('touchmove', e => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-        canvas.addEventListener('touchend', () => isDrawing = false);
-
-        function clearSlate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-
-        function setupDictationWord() {
-            clearSlate();
-            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
-            const currentW = words[dictWordIdx];
-            document.getElementById('dict-counter').textContent = (currentLang === 'ml' ? `വാക്ക് ${dictWordIdx + 1} / ${words.length}` : `Word ${dictWordIdx + 1} / ${words.length}`);
-            const reveal = document.getElementById('answer-reveal');
-            reveal.textContent = currentW;
-            reveal.style.display = 'none';
-            reveal.style.fontSize = currentW.length > 7 ? '2.2rem' : '3.2rem';
-        }
-
-        function speakDictationWord() {
-            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
-            playChime('tap');
-            speakText(words[dictWordIdx]);
-        }
-
-        function toggleAnswerReveal() {
-            const reveal = document.getElementById('answer-reveal');
-            reveal.style.display = reveal.style.display === 'none' ? 'block' : 'none';
-        }
-
-        function nextDictationWord() {
-            const words = lessonsDB[currentLang][currentLessonIdx].dictationWords;
-            dictWordIdx = (dictWordIdx + 1) % words.length;
-            setupDictationWord();
-            speakDictationWord();
-        }
-
-        function renderExamQuestion() {
-            const container = document.getElementById('exam-container');
-            const examList = lessonsDB[currentLang][currentLessonIdx].exam;
-
-            if (examQIdx >= examList.length) {
-                const stars = '⭐'.repeat(examScore) + '☆'.repeat(examList.length - examScore);
-                container.innerHTML = `
-                    <div style="padding:15px;">
-                        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
-                        <h2 style="color:var(--gold); margin-bottom:8px;">${currentLang === 'ml' ? 'പരീക്ഷ പൂർത്തിയായി!' : 'Exam Completed!'}</h2>
-                        <div style="font-size:2rem; margin-bottom:10px;">${stars}</div>
-                        <p style="font-size:1.2rem; margin-bottom:18px;">${currentLang === 'ml' ? `നിങ്ങളുടെ മാർക്ക്: ${examScore} / ${examList.length}` : `Your Score: ${examScore} / ${examList.length}`}</p>
-                        <button class="s-btn btn-next-word" onclick="loadLesson(currentLessonIdx)">🔄 ${currentLang === 'ml' ? 'വീണ്ടും പരീക്ഷ എഴുതാം' : 'Retake Exam'}</button>
-                    </div>
-                `;
-                speakText(currentLang === 'ml' ? 'അഭിനന്ദനങ്ങൾ! പരീക്ഷ പൂർത്തിയായി.' : 'Congratulations! Exam completed.');
-                return;
-            }
-
-            const qObj = examList[examQIdx];
-            container.innerHTML = `
-                <div class="exam-q-num">${currentLang === 'ml' ? `ചോദ്യം ${examQIdx + 1} / ${examList.length}` : `Question ${examQIdx + 1} / ${examList.length}`}</div>
-                <div class="exam-question">${qObj.q}</div>
-                <button class="exam-speak-btn" onclick="speakText('${qObj.q.replace(/'/g, '')}')">🔊 ചോദ്യം കേൾക്കാം</button>
-                <div class="exam-options" id="exam-opts"></div>
-            `;
-
-            const optsDiv = document.getElementById('exam-opts');
-            qObj.options.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = 'exam-opt-btn';
-                btn.textContent = opt;
-                btn.onclick = () => {
-                    document.querySelectorAll('.exam-opt-btn').forEach(b => b.disabled = true);
-                    if (opt === qObj.ans) {
-                        btn.classList.add('correct');
-                        examScore++;
-                        playChime('win');
-                        speakText(currentLang === 'ml' ? 'ശരിയുത്തരം!' : 'Correct!');
-                    } else {
-                        btn.classList.add('wrong');
-                        speakText(currentLang === 'ml' ? 'തെറ്റിപ്പോയി' : 'Wrong answer');
-                    }
-                    setTimeout(() => {
-                        examQIdx++;
-                        renderExamQuestion();
-                    }, 1100);
-                };
-                optsDiv.appendChild(btn);
-            });
-        }
-
-        renderLessonBar();
-        loadLesson(0);
-    </script>
+    // Initialize first lesson
+    loadLesson();
+  </script>
 </body>
 </html>
